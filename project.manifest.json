@@ -4,7 +4,7 @@
   "name": "BeakSquad Semester Final (Pick 2 of 4)",
   "domain": "class",
   "status": "active",
-  "summary": "Student dashboard for the semester final: pick 2 of 4 options (CyberPatriot Training Round 2 image, Packet Tracer 1.4.2 IoT lab, HTML/CSS page, Sub A+B open-note test), with downloads and Classroom turn-in. Static site on GitHub Pages; private teacher guide and Classroom copy in teacher/.",
+  "summary": "Student dashboard for the semester final: pick 2 of 4 options (A CyberPatriot Training Round 2 image, B Packet Tracer 1.4.2 IoT lab, C HTML/CSS page, D Sub A+B open-note test as a Locked-mode Classroom quiz), with exam schedule, downloads, and one Classroom turn-in. Static site on GitHub Pages; private teacher guide, keys, Classroom copy and Forms script in teacher/ (git-ignored).",
   "local_path": "/Users/bksqd01/Desktop/BekSqdHQ2026/beaksquad-final-exam",
   "next_action": "Run teacher/build-subab-quiz.gs at script.google.com (instructions at top of file), attach the form to a Classroom Quiz assignment with Locked mode on, and send the quiz link to the FINALEXAM chat (5 min).",
   "links": [
@@ -67,6 +67,14 @@
       "name": "Post to Classroom",
       "open": [
         "Classroom copy (private)",
+        "Live site"
+      ]
+    },
+    {
+      "name": "Build quiz",
+      "open": [
+        "Classroom copy (private)",
+        "Drive folder (school): My Drive/2026 Semester Final · Pick 2 of 4",
         "Live site"
       ]
     }
@@ -137,21 +145,29 @@
       "role": "coder",
       "where": "FINALEXAM chat",
       "summary": "Switched Option D to a Locked-mode Classroom quiz; removed questions from site; wrote Forms build script and quiz post copy."
+    },
+    {
+      "date": "2026-12-14",
+      "tool": "Claude Code",
+      "account": "school",
+      "role": "coder",
+      "where": "FINALEXAM chat",
+      "summary": "Refreshed manifest handoff for easy resume; confirmed listing in Project Hub."
     }
   ],
   "handoff": {
-    "goal": "Students open one page, pick 2 of 4 final options, find every download, and turn in both options on one Semester Final Classroom assignment.",
-    "current_state": "Live on GitHub Pages. Three pages: index.html (picker, all four options, Sub A+B test, downloads, turn-in), cyberpatriot.html (Option A + VM skills check), packet-tracer-iot.html (Option B guide). Settings blocks (deadline, Classroom URLs, Drive .pka link) are still empty, so pages use generic Classroom links. Picker not yet tested by a student account. Exam schedule (index.html#schedule, highlights today) and Friday 12/18 due date are live; user confirmed the dates. School Drive folder '2026 Semester Final · Pick 2 of 4' exists (01 Student Downloads to share; 02 Teacher Only private, snapshot copies of teacher/ files; teacher/ in this repo is the master). Starter .pka is in 01 Student Downloads, shared anyone-with-link, and linked from index.html and packet-tracer-iot.html. Option D is now a Google Forms quiz in Classroom (Locked mode, school Chromebooks); site shows 'Coming soon' until quizUrl is set. Semester Final assignment is posted in one class so far.",
+    "goal": "Students open one page, pick 2 of 4 final options, find every download, and turn in both on one Semester Final Classroom assignment (Option D is its own Locked-mode quiz). Finals run Tue 12/15 to Fri 12/18; everything is due Fri 12/18.",
+    "current_state": "Live on GitHub Pages and verified. index.html: exam schedule (highlights today), pick-2 picker with saved checklists, options A–D, downloads table, turn-in table. Option D shows 'Coming soon' and no questions (removed from the public page 2026-12-14; still in git history). cyberpatriot.html: Option A steps + 5-question VM check (downloads .txt). packet-tracer-iot.html: Option B guide. Starter .pka is in school Drive '2026 Semester Final · Pick 2 of 4/01 Student Downloads', shared anyone-with-link, and linked on both pages. Still blank: finalPostUrl and quizUrl in index.html, classroomUrl/trainingImages in cyberpatriot.html, classroomAssignmentUrl in packet-tracer-iot.html. Classroom: Semester Final assignment posted in one class (Option D says coming soon); materials post, announcement, and the quiz not posted yet. The Sub A+B Google Form has not been built.",
     "key_files": [
-      "index.html (settings block at bottom: deadline, finalPostUrl, starterPkaUrl)",
+      "index.html (settings block at bottom: deadline, finalPostUrl, quizUrl, starterPkaUrl)",
       "cyberpatriot.html (settings: trainingImages, deadline, classroomUrl)",
       "packet-tracer-iot.html (settings: starterDriveUrl, classroomAssignmentUrl)",
-      "teacher/classroom-posts.md (private, git-ignored)",
-      "teacher/teacher-guide.md (private, answer keys)",
-      "tools/check-site.cjs (link/anchor check)",
-      "teacher/build-subab-quiz.gs (private: Apps Script that builds the Sub A+B form)"
+      "teacher/classroom-posts.md (private: all Classroom posts; section 5 = quiz post + edit for the posted Semester Final)",
+      "teacher/teacher-guide.md (private: grading table, answer keys)",
+      "teacher/build-subab-quiz.gs (private: Apps Script that builds the Sub A+B form)",
+      "tools/check-site.cjs (run before every commit)"
     ],
-    "last_change": "Local commit: Option D switched to Classroom quiz (not pushed yet).",
+    "last_change": "Pushed 2026-12-14: Option D switched to a Classroom quiz (questions removed from the site). Earlier pushes: exam schedule, Friday due date, Drive .pka link.",
     "next_action": "Run teacher/build-subab-quiz.gs at script.google.com (instructions at top of file), attach the form to a Classroom Quiz assignment with Locked mode on, and send the quiz link to the FINALEXAM chat (5 min)."
   },
   "updated": "2026-12-14"
