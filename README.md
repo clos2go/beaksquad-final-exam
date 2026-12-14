@@ -4,10 +4,10 @@
 > **Cold start**
 >
 > - **Status:** active · **Last edit:** 2026-12-14 · **Manifest updated:** 2026-12-14
-> - **Next 5-minute action:** Run teacher/build-subab-quiz.gs at script.google.com (instructions at top of file), attach the form to a Classroom Quiz assignment with Locked mode on, and send the quiz link to the FINALEXAM chat (5 min).
+> - **Next 5-minute action:** Open the Quiz builder (Apps Script) link, Run buildSubABQuiz, allow Forms access, then attach the new form to a Classroom Quiz assignment with Locked mode on (5 min).
 > - **Active AI owner:** Claude Code / school (coder) in FINALEXAM chat on 2026-12-14
 > - **Doing (2/3):** Build Sub A+B Google Form and post Locked-mode quiz · Post Classroom materials, assignment, and announcement (Semester Final posted in one class)
-> - **Links:** [Live site](https://clos2go.github.io/beaksquad-final-exam/) · [GitHub repo](https://github.com/clos2go/beaksquad-final-exam) · [Drive folder (school): My Drive/2026 Semester Final · Pick 2 of 4](https://drive.google.com/drive/my-drive) · [Starter .pka (Drive)](https://drive.google.com/file/d/1cj93ZH7z7dsW16tW7O7PNFfDGrlnyerX/view?usp=sharing) · [Classroom copy (private)](teacher/classroom-posts.md) · [Teacher guide + keys (private)](teacher/teacher-guide.md) · [Q2 Mission Hub](https://clos2go.github.io/beaksquad-q2-hub/) · [BeakHub](https://clos2go.github.io/beaksquad-hub/) · [README](README.md)
+> - **Links:** [Live site](https://clos2go.github.io/beaksquad-final-exam/) · [GitHub repo](https://github.com/clos2go/beaksquad-final-exam) · [Drive folder (school): My Drive/2026 Semester Final · Pick 2 of 4](https://drive.google.com/drive/my-drive) · [Starter .pka (Drive)](https://drive.google.com/file/d/1cj93ZH7z7dsW16tW7O7PNFfDGrlnyerX/view?usp=sharing) · [Quiz builder (Apps Script)](https://script.google.com/d/1G-Ywpkmr3Cy6ywHLUW-ONebhmNHx5p_ANU5FF19Fu4MoDUfPg9O8Zjvm/edit) · [Classroom copy (private)](teacher/classroom-posts.md) · [Teacher guide + keys (private)](teacher/teacher-guide.md) · [Q2 Mission Hub](https://clos2go.github.io/beaksquad-q2-hub/) · [BeakHub](https://clos2go.github.io/beaksquad-hub/) · [README](README.md)
 <!-- hub:breadcrumb:end -->
 
 Student dashboard for the semester final. Students pick any two of four options, find every download, and turn in both on one Google Classroom assignment.
