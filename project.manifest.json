@@ -6,7 +6,7 @@
   "status": "active",
   "summary": "Student dashboard for the semester final: pick 2 of 4 options (CyberPatriot Training Round 2 image, Packet Tracer 1.4.2 IoT lab, HTML/CSS page, Sub A+B open-note test), with downloads and Classroom turn-in. Static site on GitHub Pages; private teacher guide and Classroom copy in teacher/.",
   "local_path": "/Users/bksqd01/Desktop/BekSqdHQ2026/beaksquad-final-exam",
-  "next_action": "Confirm the exam dates (Tue 12/15 to Fri 12/18) in the schedule section of index.html, then say 'Push it live' to publish commit with the schedule (5 min).",
+  "next_action": "Post the three Classroom posts from teacher/classroom-posts.md (materials, assignment due Fri 12/18, announcement), then paste the assignment URL into finalPostUrl in index.html (5 min).",
   "links": [
     {
       "label": "Live site",
@@ -70,11 +70,10 @@
       "Fill Classroom post URLs and Drive .pka link in settings"
     ],
     "doing": [
-      "Confirm exam dates, then push schedule live",
       "Post Classroom materials, assignment, and announcement"
     ],
     "done": [
-      "Final exam schedule + Friday 12/18 due date on all pages and in Classroom copy",
+      "Final exam schedule (Tue 12/15 to Fri 12/18, confirmed) + Friday due date, live",
       "Codex draft moved into its own project folder and renamed",
       "Pick 2 of 4 dashboard with saved picks and per-option checklist",
       "Downloads table and one Semester Final turn-in table",
@@ -107,12 +106,12 @@
       "account": "school",
       "role": "coder",
       "where": "FINALEXAM chat",
-      "summary": "Added exam schedule (dates inferred), Friday 12/18 due date; committed locally, not pushed."
+      "summary": "Added exam schedule (dates confirmed by user) and Friday 12/18 due date; pushed live."
     }
   ],
   "handoff": {
     "goal": "Students open one page, pick 2 of 4 final options, find every download, and turn in both options on one Semester Final Classroom assignment.",
-    "current_state": "Live on GitHub Pages. Three pages: index.html (picker, all four options, Sub A+B test, downloads, turn-in), cyberpatriot.html (Option A + VM skills check), packet-tracer-iot.html (Option B guide). Settings blocks (deadline, Classroom URLs, Drive .pka link) are still empty, so pages use generic Classroom links. Picker not yet tested by a student account. Exam schedule section (index.html#schedule, highlights today) and Friday 12/18 due date are committed locally but NOT pushed; dates were inferred from a screenshot without dates.",
+    "current_state": "Live on GitHub Pages. Three pages: index.html (picker, all four options, Sub A+B test, downloads, turn-in), cyberpatriot.html (Option A + VM skills check), packet-tracer-iot.html (Option B guide). Settings blocks (deadline, Classroom URLs, Drive .pka link) are still empty, so pages use generic Classroom links. Picker not yet tested by a student account. Exam schedule (index.html#schedule, highlights today) and Friday 12/18 due date are live; user confirmed the dates.",
     "key_files": [
       "index.html (settings block at bottom: deadline, finalPostUrl, starterPkaUrl)",
       "cyberpatriot.html (settings: trainingImages, deadline, classroomUrl)",
@@ -121,8 +120,8 @@
       "teacher/teacher-guide.md (private, answer keys)",
       "tools/check-site.cjs (link/anchor check)"
     ],
-    "last_change": "Local commit: exam schedule + due date (not pushed). Live site is still the initial commit.",
-    "next_action": "Confirm the exam dates (Tue 12/15 to Fri 12/18) in the schedule section of index.html, then say 'Push it live' to publish commit with the schedule (5 min)."
+    "last_change": "Pushed: exam schedule + Friday 12/18 due date.",
+    "next_action": "Post the three Classroom posts from teacher/classroom-posts.md (materials, assignment due Fri 12/18, announcement), then paste the assignment URL into finalPostUrl in index.html (5 min)."
   },
   "updated": "2026-12-14"
 }
