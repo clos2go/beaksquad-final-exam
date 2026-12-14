@@ -81,6 +81,7 @@
   .questions label{display:block;font-weight:570}
   textarea{display:block;width:100%;margin-top:.35rem;min-height:4rem;padding:.55rem;background:var(--base);color:var(--text);border:1px solid #597593;border-radius:.4rem;resize:vertical;font:inherit}
   [role=status]{margin:.65rem 0 0}
+  [hidden]{display:none!important}
   footer{padding-bottom:1.6rem;font-size:.91rem}
   .days{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:.75rem}
   .day{border:1px solid var(--edge);border-left:4px solid var(--green);border-radius:.65rem;padding:.75rem .9rem;background:var(--deep)}
@@ -211,7 +212,10 @@
       <article class="route">
         <h3>1.4.2 Add IoT Devices in Packet Tracer</h3>
         <p>Download the starter <code>.pka</code>, explore a prebuilt smart home, add a wireless Wind Detector and a wired Smart Sprinkler with a Water Meter, and verify them on the Home Gateway dashboard.</p>
-        <a class="button primary" href="packet-tracer-iot.html">Open the IoT lab guide</a>
+        <div class="actions">
+          <a class="button primary" id="pka-btn" hidden>Download the starter .pka</a>
+          <a class="button" href="packet-tracer-iot.html">Open the IoT lab guide</a>
+        </div>
       </article>
       <article class="route">
         <h3>Warm-up (optional)</h3>
@@ -364,7 +368,7 @@
   const settings = {
     deadline: "",            // overrides the due line, e.g. "Friday, Dec 18 by 4:00 PM"
     finalPostUrl: "",        // direct link to the Semester Final assignment in Classroom
-    starterPkaUrl: ""        // optional Drive share link for the 1.4.2 starter .pka
+    starterPkaUrl: "https://drive.google.com/file/d/1cj93ZH7z7dsW16tW7O7PNFfDGrlnyerX/view?usp=sharing"        // Drive share link for the 1.4.2 starter .pka
   };
   if (settings.deadline) document.querySelector("#due").textContent = "Final exam due: " + settings.deadline;
 
@@ -384,6 +388,8 @@
     const a = document.createElement("a");
     a.href = settings.starterPkaUrl; a.textContent = "Starter .pka on Google Drive";
     cell.append(a, " or the Semester Final post");
+    const btn = document.querySelector("#pka-btn");
+    btn.href = settings.starterPkaUrl; btn.hidden = false;
   }
 
   // Pick 2 of 4

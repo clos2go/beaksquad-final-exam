@@ -6,7 +6,7 @@
   "status": "active",
   "summary": "Student dashboard for the semester final: pick 2 of 4 options (CyberPatriot Training Round 2 image, Packet Tracer 1.4.2 IoT lab, HTML/CSS page, Sub A+B open-note test), with downloads and Classroom turn-in. Static site on GitHub Pages; private teacher guide and Classroom copy in teacher/.",
   "local_path": "/Users/bksqd01/Desktop/BekSqdHQ2026/beaksquad-final-exam",
-  "next_action": "Upload the 1.4.2 starter .pka into Drive '2026 Semester Final · Pick 2 of 4/01 Student Downloads', share that folder as Viewer with your classes, and send the .pka link to the FINALEXAM chat (5 min).",
+  "next_action": "Post the Semester Final assignment in Classroom, then send its link to the FINALEXAM chat so finalPostUrl can be filled (5 min).",
   "links": [
     {
       "label": "Live site",
@@ -22,6 +22,11 @@
       "label": "Drive folder (school): My Drive/2026 Semester Final · Pick 2 of 4",
       "kind": "other",
       "url": "https://drive.google.com/drive/my-drive"
+    },
+    {
+      "label": "Starter .pka (Drive)",
+      "kind": "other",
+      "url": "https://drive.google.com/file/d/1cj93ZH7z7dsW16tW7O7PNFfDGrlnyerX/view?usp=sharing"
     },
     {
       "label": "Classroom copy (private)",
@@ -72,12 +77,13 @@
       "Spanish (ES) version of the student pages",
       "Real CyberPatriot Training Round 2 image names in cyberpatriot.html",
       "Decide policy if a student turns in 3 options",
-      "Fill Classroom post URLs and Drive .pka link in settings"
+      "Fill finalPostUrl with the Semester Final assignment link"
     ],
     "doing": [
       "Post Classroom materials, assignment, and announcement"
     ],
     "done": [
+      "Starter .pka uploaded to Drive (anyone with link) and linked on the site",
       "School Drive folder: 01 Student Downloads + 02 Teacher Only (private copies of guide and posts)",
       "Final exam schedule (Tue 12/15 to Fri 12/18, confirmed) + Friday due date, live",
       "Codex draft moved into its own project folder and renamed",
@@ -125,7 +131,7 @@
   ],
   "handoff": {
     "goal": "Students open one page, pick 2 of 4 final options, find every download, and turn in both options on one Semester Final Classroom assignment.",
-    "current_state": "Live on GitHub Pages. Three pages: index.html (picker, all four options, Sub A+B test, downloads, turn-in), cyberpatriot.html (Option A + VM skills check), packet-tracer-iot.html (Option B guide). Settings blocks (deadline, Classroom URLs, Drive .pka link) are still empty, so pages use generic Classroom links. Picker not yet tested by a student account. Exam schedule (index.html#schedule, highlights today) and Friday 12/18 due date are live; user confirmed the dates. School Drive folder '2026 Semester Final · Pick 2 of 4' exists (01 Student Downloads to share; 02 Teacher Only private, snapshot copies of teacher/ files; teacher/ in this repo is the master). No .pka exists in school Drive yet.",
+    "current_state": "Live on GitHub Pages. Three pages: index.html (picker, all four options, Sub A+B test, downloads, turn-in), cyberpatriot.html (Option A + VM skills check), packet-tracer-iot.html (Option B guide). Settings blocks (deadline, Classroom URLs, Drive .pka link) are still empty, so pages use generic Classroom links. Picker not yet tested by a student account. Exam schedule (index.html#schedule, highlights today) and Friday 12/18 due date are live; user confirmed the dates. School Drive folder '2026 Semester Final · Pick 2 of 4' exists (01 Student Downloads to share; 02 Teacher Only private, snapshot copies of teacher/ files; teacher/ in this repo is the master). Starter .pka is in 01 Student Downloads, shared anyone-with-link, and linked from index.html and packet-tracer-iot.html.",
     "key_files": [
       "index.html (settings block at bottom: deadline, finalPostUrl, starterPkaUrl)",
       "cyberpatriot.html (settings: trainingImages, deadline, classroomUrl)",
@@ -135,7 +141,7 @@
       "tools/check-site.cjs (link/anchor check)"
     ],
     "last_change": "Pushed: exam schedule + Friday 12/18 due date.",
-    "next_action": "Upload the 1.4.2 starter .pka into Drive '2026 Semester Final · Pick 2 of 4/01 Student Downloads', share that folder as Viewer with your classes, and send the .pka link to the FINALEXAM chat (5 min)."
+    "next_action": "Post the Semester Final assignment in Classroom, then send its link to the FINALEXAM chat so finalPostUrl can be filled (5 min)."
   },
   "updated": "2026-12-14"
 }
