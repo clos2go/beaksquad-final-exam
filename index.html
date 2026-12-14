@@ -82,6 +82,15 @@
   textarea{display:block;width:100%;margin-top:.35rem;min-height:4rem;padding:.55rem;background:var(--base);color:var(--text);border:1px solid #597593;border-radius:.4rem;resize:vertical;font:inherit}
   [role=status]{margin:.65rem 0 0}
   footer{padding-bottom:1.6rem;font-size:.91rem}
+  .days{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:.75rem}
+  .day{border:1px solid var(--edge);border-left:4px solid var(--green);border-radius:.65rem;padding:.75rem .9rem;background:var(--deep)}
+  .day h3{margin-bottom:.35rem}
+  .day ul{list-style:none;padding:0;margin:0}
+  .day li span{display:inline-block;min-width:5.2rem;color:var(--muted);font-variant-numeric:tabular-nums}
+  .day-note{margin:.45rem 0 0;font-size:.88rem;color:var(--gold)}
+  .day.today{border-color:var(--gold);border-left-color:var(--gold);background:#1b2a3a}
+  .day.today h3::after{content:" · Today";color:var(--gold)}
+  .day.past{opacity:.6}
   @media print{header,nav,.pick,button{display:none!important}body{background:#fff;color:#000}section{border-color:#999;background:#fff}a{color:#000}}
 </style>
 </head>
@@ -92,15 +101,40 @@
     <div class="bar"><span class="brand">BeakSquad · Semester Final</span><a id="classroom-top" href="https://classroom.google.com/">Google Classroom</a></div>
     <h1>Pick 2 of 4</h1>
     <p class="intro">Choose any <strong>two</strong> options below and finish both. Everything you need to download, and where to turn it in, is on this page.</p>
-    <p class="due" id="due">Check Google Classroom for your final exam deadline.</p>
+    <p class="due" id="due">All final work is due <strong>Friday, Dec 18</strong>. Your class takes the final on its scheduled day below.</p>
     <nav class="actions" aria-label="Page sections">
       <a class="button primary" href="#choose">1 · Choose your 2</a>
       <a class="button" href="#downloads">2 · Downloads</a>
       <a class="button" href="#turn-in">3 · Turn in</a>
+      <a class="button" href="#schedule">Exam schedule</a>
     </nav>
   </div>
 </header>
 <main class="wrap" id="main">
+
+  <section id="schedule" aria-labelledby="schedule-title">
+    <h2 id="schedule-title">Final exam schedule</h2>
+    <p class="hint">Every day is an early-dismissal day. Find your class period and come ready to work on your two options. Everything is due <strong>Friday, Dec 18</strong>.</p>
+    <div class="days">
+      <article class="day" data-date="2026-12-15">
+        <h3>Tue, Dec 15</h3>
+        <ul><li><span>9:05 am</span> 5th Period</li><li><span>11:15 am</span> 6th Period</li></ul>
+      </article>
+      <article class="day" data-date="2026-12-16">
+        <h3>Wed, Dec 16</h3>
+        <ul><li><span>9:05 am</span> 1st Period</li><li><span>11:20 am</span> 2nd Period</li></ul>
+      </article>
+      <article class="day" data-date="2026-12-17">
+        <h3>Thu, Dec 17</h3>
+        <ul><li><span>9:05 am</span> 7th Period</li><li><span>11:15 am</span> 8th Period</li></ul>
+      </article>
+      <article class="day" data-date="2026-12-18">
+        <h3>Fri, Dec 18</h3>
+        <ul><li><span>9:05 am</span> 3rd Period</li><li><span>11:15 am</span> 4th Period</li></ul>
+        <p class="day-note">Last day of the 2nd nine weeks · all finals due</p>
+      </article>
+    </div>
+  </section>
 
   <section id="choose" aria-labelledby="choose-title">
     <h2 id="choose-title">1 · Choose your two options</h2>
@@ -328,11 +362,19 @@
 <script>
   // Teacher settings: fill these in and push. Leave "" to keep the defaults.
   const settings = {
-    deadline: "",            // e.g. "Thursday, Dec 18 by 4:00 PM"
+    deadline: "",            // overrides the due line, e.g. "Friday, Dec 18 by 4:00 PM"
     finalPostUrl: "",        // direct link to the Semester Final assignment in Classroom
     starterPkaUrl: ""        // optional Drive share link for the 1.4.2 starter .pka
   };
   if (settings.deadline) document.querySelector("#due").textContent = "Final exam due: " + settings.deadline;
+
+  // Highlight today's exam day and dim past days (uses the student's local date).
+  const now = new Date();
+  const today = now.getFullYear() + "-" + String(now.getMonth() + 1).padStart(2, "0") + "-" + String(now.getDate()).padStart(2, "0");
+  for (const day of document.querySelectorAll(".day[data-date]")) {
+    day.classList.toggle("today", day.dataset.date === today);
+    day.classList.toggle("past", day.dataset.date < today);
+  }
   if (settings.finalPostUrl) {
     for (const id of ["#classroom-link", "#classroom-top"]) document.querySelector(id).href = settings.finalPostUrl;
   }

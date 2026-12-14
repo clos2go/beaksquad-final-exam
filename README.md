@@ -4,9 +4,9 @@
 > **Cold start**
 >
 > - **Status:** active · **Last edit:** 2026-12-14 · **Manifest updated:** 2026-12-14
-> - **Next 5-minute action:** Open index.html, fill the settings block at the bottom (deadline, finalPostUrl), run node tools/check-site.cjs, then commit and push (5 min).
+> - **Next 5-minute action:** Confirm the exam dates (Tue 12/15 to Fri 12/18) in the schedule section of index.html, then say 'Push it live' to publish commit with the schedule (5 min).
 > - **Active AI owner:** Claude Code / school (coder) in FINALEXAM chat on 2026-12-14
-> - **Doing (2/3):** Fill site settings (deadline, Classroom links, starter .pka Drive link) · Post Classroom materials, assignment, and announcement
+> - **Doing (2/3):** Confirm exam dates, then push schedule live · Post Classroom materials, assignment, and announcement
 > - **Links:** [Live site](https://clos2go.github.io/beaksquad-final-exam/) · [GitHub repo](https://github.com/clos2go/beaksquad-final-exam) · [Classroom copy (private)](teacher/classroom-posts.md) · [Teacher guide + keys (private)](teacher/teacher-guide.md) · [Q2 Mission Hub](https://clos2go.github.io/beaksquad-q2-hub/) · [BeakHub](https://clos2go.github.io/beaksquad-hub/) · [README](README.md)
 <!-- hub:breadcrumb:end -->
 
