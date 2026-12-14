@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="favicon.png">
+<meta name="theme-color" content="#0d1726">
+<title>Option B · 1.4.2 Add IoT Devices | BeakSquad Final</title>
+<style>
+  :root{color-scheme:dark;--base:#0d1726;--panel:#14243a;--edge:#3b4f6b;--text:#f2f6fc;--muted:#becce0;--blue:#a8e5fd;--gold:#f9d77c;--green:#a9e5c7}
+  *{box-sizing:border-box}
+  html{scroll-padding-top:1rem}
+  body{margin:0;background:var(--base);color:var(--text);font:1rem/1.55 system-ui,sans-serif}
+  header{background:radial-gradient(ellipse at 85% 8%,#28496a,transparent 68%),#112035;border-bottom:1px solid var(--edge);padding:1.25rem 0 2.2rem}
+  .wrap{width:min(100% - 2rem,70rem);margin-inline:auto}
+  .bar,.actions,.section-title{display:flex;align-items:center;flex-wrap:wrap;gap:.6rem 1rem}
+  .bar{justify-content:space-between;margin-bottom:1.6rem}
+  .brand{font-weight:780;letter-spacing:.09em;text-transform:uppercase;color:var(--blue)}
+  h1,h2,h3,p{margin-top:0}
+  h1{font-size:clamp(2.4rem,7vw,4.6rem);letter-spacing:-.055em;line-height:1.01;margin-bottom:.65rem}
+  h2{font-size:clamp(1.5rem,4vw,2rem);letter-spacing:-.025em;line-height:1.18;margin-bottom:.45rem}
+  h3{font-size:1.16rem;line-height:1.25;margin-bottom:.5rem}
+  a{color:var(--blue);text-underline-offset:.2em}
+  :focus-visible{outline:3px solid var(--blue);outline-offset:4px}
+  .skip{position:absolute;top:-8rem;left:1rem;padding:.6rem;background:var(--base)}
+  .skip:focus{top:.5rem;z-index:2}
+  .button,button{display:inline-flex;align-items:center;min-height:2.75rem;padding:.5rem .8rem;border:1px solid #507096;border-radius:.55rem;background:#233a58;color:var(--text);text-decoration:none;font:inherit;font-weight:670;cursor:pointer}
+  .button:hover,button:hover{background:#325274}
+  .primary{color:#122238;background:var(--blue);border-color:var(--blue)}
+  .primary:hover{background:#dcf4ff}
+  main{display:grid;gap:1rem;padding-block:1rem 2rem}
+  section{border:1px solid var(--edge);background:var(--panel);padding:clamp(1rem,3vw,1.65rem);border-radius:1rem}
+  details{margin-top:.8rem}
+  details details{padding:.6rem .8rem}
+  summary{font-weight:720;color:var(--blue);cursor:pointer}
+  details[open]>summary{margin-bottom:.7rem}
+  ol,ul{padding-left:1.4rem;margin:.4rem 0 .85rem}
+  li+li{margin-top:.32rem}
+  code{color:var(--blue);overflow-wrap:anywhere}
+  footer{padding-bottom:1.6rem;font-size:.91rem}
+  .route{border:1px solid var(--edge);border-radius:.65rem;padding:.9rem;background:#101e32}
+  .routes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:.85rem}
+  .readout{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:.85rem;margin:0}
+  .readout div{padding:.7rem .85rem;border-left:2px solid var(--blue);background:#101e32}
+  dt{font-weight:740;color:var(--blue)}
+  dd{margin:0;color:var(--muted)}
+  .checkpoint{margin:0;color:var(--green)}
+  .section-title{align-items:baseline}
+  .part{font-size:.92rem;font-weight:740;color:var(--gold)}
+  .footer-links{display:flex;flex-wrap:wrap;gap:.45rem 1.15rem}
+  [hidden]{display:none!important}
+</style>
+</head>
+<body>
+<a class="skip" href="#start">Skip to lab</a>
+<header>
+  <div class="wrap">
+    <div class="bar"><span class="brand">BeakSquad · Final Option B</span><a href="index.html#packet-tracer">Back to Semester Final</a></div>
+    <p class="intro">Cisco Networking Academy · Introduction to IoT and Digital Transformation</p>
+    <h1>1.4.2 Add IoT Devices in Packet Tracer</h1>
+    <p class="intro">Explore a working smart home, add wireless and wired devices, and verify them from the Home Gateway dashboard.</p>
+    <nav class="actions" aria-label="Lab steps">
+      <a class="button primary" href="#start">Get the starter file</a>
+      <a class="button" href="#explore">Explore</a>
+      <a class="button" href="#wireless">Wireless</a>
+      <a class="button" href="#wired">Wired</a>
+      <a class="button" href="#submit">Turn in</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <section id="start" aria-labelledby="start-title">
+    <h2 id="start-title">Open the starter file</h2>
+    <ol>
+      <li>Open Cisco Packet Tracer on a computer that can run the app.</li>
+      <li>Download the teacher-provided <code>.pka</code> from the Semester Final post in Classroom or the Drive button below when available.</li>
+      <li>In Packet Tracer, choose <strong>File → Open</strong> and select the downloaded file. Save a working copy with <strong>File → Save As</strong> as <code>PT142_SmartHome_LastName.pka</code>.</li>
+      <li>Use the instructions in your activity file and this guide together. Use the device names, settings, and simulated login provided with your assigned file if they differ here.</li>
+    </ol>
+    <div class="actions">
+      <a class="button primary" id="drive-link" hidden>Get the starter .pka from Google Drive</a>
+      <a class="button" id="classroom-link" href="https://classroom.google.com/">Open the Semester Final post</a>
+    </div>
+  </section>
+  <section id="explore" aria-labelledby="explore-title">
+    <div class="section-title"><span class="part">Part 1</span><h2 id="explore-title">Explore the smart home</h2></div>
+    <p>Use the <strong>Logical</strong> workspace to locate the Home Gateway, Tablet, and at least two existing smart devices.</p>
+    <ol>
+      <li>In the device palette, browse <strong>End Devices → Home</strong> to see what devices you can add.</li>
+      <li>Open <strong>Home Gateway → Config</strong>. Note the LAN IP under <strong>LAN</strong> and the SSID and wireless passphrase under <strong>Wireless</strong>. Keep the simulated passphrase in your working notes for Part 2.</li>
+      <li>On the <strong>Tablet</strong>, open <strong>Desktop → Web Browser</strong>. Browse to the gateway’s LAN IP and sign in with the simulated credentials in your activity instructions.</li>
+      <li>Open the device list. Change the state of one existing device, such as a lamp or garage door, and confirm the change in the workspace.</li>
+    </ol>
+    <p class="checkpoint"><strong>Check your work:</strong> You can view the IoT device list and describe one change you made from the Tablet.</p>
+  </section>
+  <section id="wireless" aria-labelledby="wireless-title">
+    <div class="section-title"><span class="part">Part 2</span><h2 id="wireless-title">Add a wireless device</h2></div>
+    <ol>
+      <li>From <strong>End Devices → Home</strong>, place a <strong>Wind Detector</strong>. In <strong>Config</strong>, use <code>Wind Detector</code> as its display name and choose <strong>Home Gateway</strong> for its IoT server.</li>
+      <li>Under <strong>Wireless0</strong>, match the gateway’s SSID and use <strong>WPA2-PSK</strong> with the simulated passphrase from Part 1.</li>
+      <li>Return to the Tablet browser and refresh or sign in again as needed. Find the <strong>Wind Detector</strong> in the gateway’s device list.</li>
+    </ol>
+    <p class="checkpoint"><strong>Check your work:</strong> Wind Detector appears on the dashboard.</p>
+  </section>
+  <section id="wired" aria-labelledby="wired-title">
+    <div class="section-title"><span class="part">Part 3</span><h2 id="wired-title">Add wired connections</h2></div>
+    <div class="routes">
+      <article class="route">
+        <h3>Smart Sprinkler</h3>
+        <ol>
+          <li>Place a <strong>Lawn Sprinkler</strong>. Open <strong>Advanced → I/O Config</strong> and select the FastEthernet adapter <code>PT-IOT-NM-1CFE</code>.</li>
+          <li>Use a copper straight-through cable from the sprinkler’s <strong>FastEthernet0</strong> to an available Ethernet LAN port on the Home Gateway.</li>
+          <li>Name the device <code>Smart Sprinkler</code>. Select <strong>Home Gateway</strong> as its IoT server and <strong>DHCP</strong> under <strong>FastEthernet0</strong>.</li>
+          <li>Check for <strong>Smart Sprinkler</strong> in the Tablet’s gateway dashboard.</li>
+        </ol>
+      </article>
+      <article class="route">
+        <h3>Water Meter</h3>
+        <ol>
+          <li>Place a <strong>Water Level Monitor</strong>, name it <code>Water Meter</code>, and select <strong>Home Gateway</strong> as its IoT server. Match the gateway’s wireless settings and check DHCP.</li>
+          <li>Under <strong>Advanced → I/O Config</strong>, set <strong>Digital Slots</strong> to <code>1</code> and <strong>Usage</strong> to <strong>Component</strong>.</li>
+          <li>Connect the meter’s <strong>D0</strong> to the sprinkler’s <strong>D0</strong> with the <strong>IoT Custom Cable</strong>.</li>
+          <li>Use <strong>Smartphone → Desktop → Web Browser</strong> to open the gateway dashboard and look for <strong>Water Meter</strong>.</li>
+        </ol>
+      </article>
+    </div>
+    <details>
+      <summary>Device missing or score stuck?</summary>
+      <ul>
+        <li>Verify the display name and IoT server for the missing device.</li>
+        <li>For wireless devices, check the SSID and passphrase. For the sprinkler, confirm the adapter, the Ethernet port, and the DHCP setting.</li>
+        <li>If you cannot find <strong>D0</strong>, check <strong>I/O Config</strong> and confirm you selected the IoT Custom Cable.</li>
+        <li>Give the device time to appear, then refresh the gateway dashboard. Use <strong>Check Results</strong> if your activity shows it.</li>
+      </ul>
+    </details>
+  </section>
+  <section id="submit" aria-labelledby="submit-title">
+    <h2 id="submit-title">Verify and turn in</h2>
+    <ol>
+      <li>Save your completed <code>PT142_SmartHome_LastName.pka</code>.</li>
+      <li>Capture a screenshot showing the three new devices in the Home Gateway list and save it as <code>PT142_Dashboard_LastName.png</code>. Also capture the Packet Tracer completion screen if the activity shows one.</li>
+      <li>In the Semester Final post, choose <strong>Add or create → File</strong> and attach your completed <code>.pka</code> and screenshots, along with the evidence for your other option. Click <strong>Turn in</strong>.</li>
+    </ol>
+    <p><strong>Private comment.</strong> Name one device you added, explain how it connected, and say what you saw on the dashboard that proved it was registered.</p>
+  </section>
+  <section aria-labelledby="terms-title">
+    <h2 id="terms-title">Terms you’ll use</h2>
+    <dl class="readout">
+      <div><dt>Home Gateway</dt><dd>The lab’s local network connection and dashboard for registered smart devices.</dd></div>
+      <div><dt>SSID &amp; DHCP</dt><dd>The SSID identifies the Wi-Fi network. DHCP supplies IP settings to devices that request them.</dd></div>
+      <div><dt>Ethernet &amp; D0</dt><dd>Ethernet connects the sprinkler to the network. The D0 cable carries a simulated device signal between the meter and sprinkler.</dd></div>
+    </dl>
+  </section>
+</main>
+<footer class="wrap footer-links">
+  <a href="https://prelogin-authoring.netacad.com/sites/default/files/course-catalog.pdf#page=61">Cisco course overview</a>
+  <a href="https://www.netacad.com/">Open NetAcad</a>
+</footer>
+<script>
+  // Use the school Drive share link for the original .pka and, optionally, the direct Classroom post URL.
+  const starterDriveUrl = "";
+  const classroomAssignmentUrl = "";
+  if (starterDriveUrl) {
+    const driveLink = document.querySelector("#drive-link");
+    driveLink.href = starterDriveUrl;
+    driveLink.hidden = false;
+  }
+  if (classroomAssignmentUrl) {
+    document.querySelector("#classroom-link").href = classroomAssignmentUrl;
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="favicon.png">
+<meta name="theme-color" content="#101d32">
+<title>Option A · CyberPatriot | BeakSquad Final</title>
+<style>
+  :root{color-scheme:dark;--bg:#0c1525;--panel:#14233a;--edge:#314462;--text:#f1f5ff;--muted:#bac9de;--blue:#a5e3fc;--gold:#f7cf74}
+  *{box-sizing:border-box}
+  html{scroll-padding-top:1rem}
+  body{margin:0;background:var(--bg);color:var(--text);font:1rem/1.6 system-ui,sans-serif}
+  a{color:var(--blue);text-underline-offset:.22em}
+  :focus-visible{outline:3px solid var(--blue);outline-offset:4px}
+  .wrap{width:min(100% - 2rem,67rem);margin-inline:auto}
+  header{background:radial-gradient(ellipse at 85% 0%,#244867 0%,transparent 58%),#101d32;border-bottom:1px solid var(--edge);padding:1.4rem 0 2.6rem}
+  .brand{margin:0 0 1.6rem;display:flex;flex-wrap:wrap;justify-content:space-between;gap:.6rem 1.25rem;font-size:.94rem}
+  .brand strong{letter-spacing:.08em;text-transform:uppercase}
+  nav, .actions{display:flex;gap:.65rem;flex-wrap:wrap;align-items:center}
+  h1,h2,h3,p{margin-top:0}
+  h1{margin-bottom:.5rem;font-size:clamp(2.1rem,7vw,4rem);line-height:1.05;letter-spacing:-.045em}
+  h2{font-size:clamp(1.35rem,4vw,1.8rem);line-height:1.2;margin-bottom:.65rem}
+  h3{font-size:1rem;margin-bottom:.3rem}
+  header p,.subtle,footer{color:var(--muted)}
+  .due{color:var(--gold);font-size:.95rem;margin-bottom:1rem}
+  main{padding-block:1.15rem 2rem;display:grid;gap:1rem}
+  .card{background:var(--panel);border:1px solid var(--edge);border-radius:1rem;padding:clamp(1rem,3vw,1.65rem)}
+  .card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:.55rem 1rem;flex-wrap:wrap}
+  .tag{color:var(--gold);font-weight:680;font-size:.9rem}
+  .split{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr));gap:1rem}
+  .well,details{background:#101d31;border:1px solid var(--edge);border-radius:.65rem;padding:.8rem 1rem}
+  .well p:last-child,details p:last-child,ol:last-child,ul:last-child{margin-bottom:0}
+  ol,ul{padding-left:1.35rem;margin-top:.5rem}
+  li+li{margin-top:.3rem}
+  details{margin-top:.8rem}
+  summary{cursor:pointer;color:var(--blue);font-weight:700}
+  details[open] summary{margin-bottom:.6rem}
+  .actions{margin-top:.85rem}
+  .button,button{display:inline-flex;align-items:center;min-height:2.65rem;padding:.42rem .85rem;border-radius:.5rem;font:inherit;font-weight:650;background:#1e3653;border:1px solid #4d6e92;color:var(--text);text-decoration:none;cursor:pointer}
+  .button:hover,button:hover{background:#284b6f}
+  .primary{background:#bce8fb;color:#102239;border-color:#bce8fb}
+  .primary:hover{background:#e0f5ff}
+  .check{display:flex;gap:.65rem;align-items:baseline;margin:.45rem 0;cursor:pointer}
+  input[type=checkbox]{accent-color:#a5e3fc;width:1rem;height:1rem;flex:none;margin:0}
+  #questions{display:grid;gap:.85rem;padding:0;list-style:none;counter-reset:question}
+  #questions li{counter-increment:question;margin:0}
+  #questions label{display:block;font-weight:600}
+  #questions label::before{content:counter(question) ". ";color:var(--blue)}
+  textarea{display:block;width:100%;min-height:4.4rem;margin-top:.3rem;resize:vertical;background:#0e192b;color:var(--text);border:1px solid #5a708e;border-radius:.45rem;padding:.55rem;font:inherit}
+  code{color:#d4eaff;overflow-wrap:anywhere}
+  #quiz-status{margin:.6rem 0 0}
+  footer{padding-bottom:2rem;font-size:.92rem}
+  .skip{position:absolute;top:-10rem;left:1rem;padding:.35rem .8rem;background:var(--bg)}
+  .skip:focus{top:.25rem}
+  @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+</head>
+<body>
+<a class="skip" href="#exam">Skip to exam</a>
+<header>
+  <div class="wrap">
+    <div class="brand"><strong>BeakSquad</strong><nav aria-label="BeakSquad hubs"><a href="index.html">Semester Final · Pick 2 of 4</a><a href="https://clos2go.github.io/beaksquad-hub/">BeakHub</a><a href="https://clos2go.github.io/beaksquad-q2-hub/">Q2 Mission Hub</a></nav></div>
+    <h1>Option A · CyberPatriot</h1>
+    <p>Bring a Training Round 2 image you’ve never worked on before to 100% and take the VM setup skills check. This is one of the two options you pick for the semester final.</p>
+    <div class="due" id="due">Check Classroom for the final exam deadline.</div>
+    <nav aria-label="Exam sections">
+      <a class="button" href="#images">Practice images</a>
+      <a class="button" href="#skills-check">Skills check</a>
+      <a class="button primary" href="#turn-in">Turn in</a>
+    </nav>
+  </div>
+</header>
+<main id="exam" class="wrap">
+  <section id="images" class="card" aria-labelledby="images-title">
+    <div class="card-head"><h2 id="images-title">1. Training Round 2 image</h2><span class="tag">Final target · 100%</span></div>
+    <div class="split">
+      <div class="well">
+        <h3>Catch-up (separate from the final)</h3>
+        <p id="image-list">Check your Training Round 2 image posts in Classroom.</p>
+        <p>If you have scoring screenshots for other images that you never turned in, upload them to that image’s own Classroom post, not the final.</p>
+      </div>
+      <div class="well">
+        <h3>Image that counts for the final</h3>
+        <p>Use a Training Round 2 image you personally have never worked on before. Start it yourself and complete it to <strong>100%</strong>.</p>
+        <p><strong>Only this newly completed image counts toward the VM portion of your final.</strong> Take a new screenshot showing the image title and full points earned, then attach it to the Semester Final post.</p>
+      </div>
+    </div>
+    <details open>
+      <summary>Download, extract, open, and verify scoring</summary>
+      <ol>
+        <li>Check that VMware Workstation Pro, the approved extractor, and enough free storage are available on your lab computer.</li>
+        <li>Open BeakHub with the training access details from Classroom. Choose the assigned image, finish downloading the archive, and verify its checksum if one is provided.</li>
+        <li>Extract the archive to a local folder using the approved 7-Zip installation and the extraction password from your teacher when prompted. Keep the extracted files together.</li>
+        <li>Open the extracted <code>.vmx</code> in VMware Workstation Pro and power it on. Follow the image-specific Classroom instructions if VMware asks whether it was moved or copied or if CyberPatriot asks for a training identifier.</li>
+        <li>Read the image’s <strong>ReadMe</strong> and open the <strong>CyberPatriot Scoring Report</strong>. Give the report time to populate. Confirm the correct image title and a current report timestamp before working.</li>
+        <li>Use the teacher-provided guide to make changes inside the VM and check your score. When the report shows full points, capture the report with the VM image title and score readable. Save as <code>FINAL_CyberPatriot_LastName.png</code>. Keep passwords and access codes out of your screenshot.</li>
+      </ol>
+      <p><strong>Stuck?</strong> If extraction is blocked on your school computer, use a teacher-approved workstation. If the report is blank or stale, wait briefly, refresh it, and show your teacher the status message if it still does not update.</p>
+    </details>
+    <div class="actions">
+      <a class="button" href="https://clos2go.github.io/beaksquad-hub/">Open BeakHub</a>
+      <a href="https://www.uscyberpatriot.org/Documents/Image%20Download%20Instructions%202024.pdf">CyberPatriot setup guide</a>
+    </div>
+  </section>
+  <section id="skills-check" class="card" aria-labelledby="quiz-title">
+    <div class="card-head"><h2 id="quiz-title">2. VM setup skills check</h2><span class="tag">5 short answers</span></div>
+    <p>Answer in your own words. A short phrase is enough for each item unless it asks you to explain. Answers stay in this tab when browser storage is available. Download them before closing the tab.</p>
+    <form id="quiz">
+      <ol id="questions">
+        <li><label for="q6">Where should you get the teacher-assigned CyberPatriot archive and the extraction password for this exam?</label><textarea required id="q6" rows="2"></textarea></li>
+        <li><label for="q7">The VM download finished. What should you do with the archive before opening the VM?</label><textarea required id="q7" rows="2"></textarea></li>
+        <li><label for="q8">Which file extension do you open in VMware Workstation Pro for an extracted CyberPatriot VMware image, and what do you do next to start the VM?</label><textarea required id="q8" rows="2"></textarea></li>
+        <li><label for="q9">Once the VM opens, which desktop document tells you the scenario and required services, and which shortcut shows your points?</label><textarea required id="q9" rows="2"></textarea></li>
+        <li><label for="q10">Your score report shows 80 out of 100 and the timestamp updates. What tells you scoring is running, and how many more points do you need?</label><textarea required id="q10" rows="2"></textarea></li>
+      </ol>
+      <button class="primary" type="submit">Download my answers</button>
+      <p id="quiz-status" role="status" class="subtle"></p>
+    </form>
+    <noscript><p>Type your numbered answers in a text document and upload it in Classroom.</p></noscript>
+  </section>
+  <section id="turn-in" class="card" aria-labelledby="turn-title">
+    <h2 id="turn-title">Turn in through Google Classroom</h2>
+    <div class="split">
+      <div class="well">
+        <h3>Catch-up image posts (optional)</h3>
+        <label class="check"><input type="checkbox" data-check="training">I uploaded any older image screenshots I never turned in to their own image posts.</label>
+      </div>
+      <div class="well">
+        <h3>Semester Final post</h3>
+        <label class="check"><input type="checkbox" data-check="vm">I attached a new 100% scoring screenshot for the Training Round 2 image I started for this final.</label>
+        <label class="check"><input type="checkbox" data-check="quiz">I attached my downloaded skills check answers.</label>
+      </div>
+    </div>
+    <p style="margin-top:.85rem">In the Semester Final post, choose <strong>Add or create → File</strong>. After the files finish uploading, click <strong>Turn in</strong> and check that Classroom shows <strong>Turned in</strong>.</p>
+    <p><strong>Private comment.</strong> In 1–2 sentences, name the image, what the scoring report showed at the end, and how you confirmed it was current. Your other option goes in the same post.</p>
+    <div class="actions"><a id="classroom-link" class="button primary" href="https://classroom.google.com/">Open Google Classroom</a></div>
+  </section>
+</main>
+<footer class="wrap">Your checklist is saved in this browser when available. Turn-in happens in Classroom.</footer>
+<script>
+  // Fill in these three settings once the classroom details are confirmed.
+  const settings = {
+    trainingImages: [],
+    deadline: "",
+    classroomUrl: ""
+  };
+
+  if (settings.trainingImages.length) {
+    document.querySelector("#image-list").textContent =
+      "Training Round 2 images: " + new Intl.ListFormat("en").format(settings.trainingImages) +
+      ". Pick one you have never worked on.";
+  }
+  if (settings.deadline) {
+    document.querySelector("#due").textContent =
+      "Final exam due: " + settings.deadline;
+  }
+  if (settings.classroomUrl) {
+    document.querySelector("#classroom-link").href = settings.classroomUrl;
+  }
+
+  const quiz = document.querySelector("#quiz");
+  const answers = Array.from(quiz.querySelectorAll("textarea"));
+  const status = document.querySelector("#quiz-status");
+  const key = "beaksquad-cyberpatriot-final-2026-";
+  function readDraft(storage, name) {
+    try { return window[storage].getItem(key + name) || ""; }
+    catch { return ""; }
+  }
+  function saveDraft(storage, name, value) {
+    try { window[storage].setItem(key + name, value); }
+    catch { /* Export remains available when the browser blocks local storage. */ }
+  }
+  for (const answer of answers) {
+    answer.value = readDraft("sessionStorage", answer.id);
+    answer.addEventListener("input", () => {
+      answer.setCustomValidity("");
+      saveDraft("sessionStorage", answer.id, answer.value);
+      status.textContent = "";
+    });
+  }
+  for (const item of document.querySelectorAll("[data-check]")) {
+    item.checked = readDraft("localStorage", item.dataset.check) === "true";
+    item.addEventListener("change", () => saveDraft("localStorage", item.dataset.check, String(item.checked)));
+  }
+  quiz.addEventListener("submit", event => {
+    event.preventDefault();
+    const empty = answers.find(answer => !answer.value.trim());
+    if (empty) {
+      empty.setCustomValidity("Enter your answer before downloading.");
+      empty.reportValidity();
+      return;
+    }
+    const completed = answers.map((answer, index) =>
+      (index + 1) + ". " + answer.labels[0].textContent.trim() + "\n" + answer.value.trim()
+    ).join("\n\n");
+    const file = new Blob(["BeakSquad Semester Final · Option A CyberPatriot — VM Skills Check\n\n", completed, "\n"], {type:"text/plain;charset=utf-8"});
+    const fileUrl = URL.createObjectURL(file);
+    const download = document.createElement("a");
+    download.href = fileUrl;
+    download.download = "FINAL_SkillsCheck_LastName.txt";
+    document.body.append(download);
+    download.click();
+    download.remove();
+    setTimeout(() => URL.revokeObjectURL(fileUrl), 2000);
+    status.textContent = "Rename the downloaded file with your last name, then attach it in Classroom.";
+  });
+</script>
+</body>
+</html>

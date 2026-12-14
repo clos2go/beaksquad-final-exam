@@ -1,0 +1,77 @@
+{
+  "schema": 1,
+  "id": "beaksquad-final-exam",
+  "name": "BeakSquad Semester Final (Pick 2 of 4)",
+  "domain": "class",
+  "status": "active",
+  "summary": "Student dashboard for the semester final: pick 2 of 4 options (CyberPatriot Training Round 2 image, Packet Tracer 1.4.2 IoT lab, HTML/CSS page, Sub A+B open-note test), with downloads and Classroom turn-in. Static site on GitHub Pages; private teacher guide and Classroom copy in teacher/.",
+  "local_path": "/Users/bksqd01/Desktop/BekSqdHQ2026/beaksquad-final-exam",
+  "next_action": "Open index.html, fill the settings block at the bottom (deadline, finalPostUrl), run node tools/check-site.cjs, then commit and push (5 min).",
+  "links": [
+    { "label": "Live site", "kind": "web_app", "url": "https://clos2go.github.io/beaksquad-final-exam/" },
+    { "label": "GitHub repo", "kind": "repo", "url": "https://github.com/clos2go/beaksquad-final-exam" },
+    { "label": "Classroom copy (private)", "kind": "doc", "url": "teacher/classroom-posts.md" },
+    { "label": "Teacher guide + keys (private)", "kind": "doc", "url": "teacher/teacher-guide.md" },
+    { "label": "Q2 Mission Hub", "kind": "web_app", "url": "https://clos2go.github.io/beaksquad-q2-hub/" },
+    { "label": "BeakHub", "kind": "web_app", "url": "https://clos2go.github.io/beaksquad-hub/" },
+    { "label": "README", "kind": "doc", "url": "README.md" }
+  ],
+  "sets": [
+    { "name": "Edit + release", "open": ["vscode", "Live site", "GitHub repo"] },
+    { "name": "Post to Classroom", "open": ["Classroom copy (private)", "Live site"] }
+  ],
+  "kanban": {
+    "wip_limit": 3,
+    "backlog": [
+      "Spanish (ES) version of the student pages",
+      "Real CyberPatriot Training Round 2 image names in cyberpatriot.html",
+      "Decide policy if a student turns in 3 options"
+    ],
+    "doing": [
+      "Fill site settings (deadline, Classroom links, starter .pka Drive link)",
+      "Post Classroom materials, assignment, and announcement"
+    ],
+    "done": [
+      "Codex draft moved into its own project folder and renamed",
+      "Pick 2 of 4 dashboard with saved picks and per-option checklist",
+      "Downloads table and one Semester Final turn-in table",
+      "CyberPatriot and IoT pages updated for Training Round 2 and the single final post",
+      "Private teacher guide with suggested 50/50 grading",
+      "Google Classroom copy (materials, assignment, announcement)",
+      "GitHub repo and Pages site"
+    ]
+  },
+  "ai_trail": [
+    {
+      "date": "2026-12-14",
+      "tool": "Codex",
+      "account": "school",
+      "role": "coder",
+      "where": "~/Documents/Codex/2026-12-14/i-need-to-make-a-project",
+      "summary": "First draft: semester hub, CyberPatriot final page, 1.4.2 IoT guide, teacher guide with keys."
+    },
+    {
+      "date": "2026-12-14",
+      "tool": "Claude Code",
+      "account": "school",
+      "role": "coder",
+      "where": "FINALEXAM chat",
+      "summary": "Moved Codex draft here, rebuilt as pick 2 of 4, wrote Classroom copy, created repo and Pages site."
+    }
+  ],
+  "handoff": {
+    "goal": "Students open one page, pick 2 of 4 final options, find every download, and turn in both options on one Semester Final Classroom assignment.",
+    "current_state": "Live on GitHub Pages. Three pages: index.html (picker, all four options, Sub A+B test, downloads, turn-in), cyberpatriot.html (Option A + VM skills check), packet-tracer-iot.html (Option B guide). Settings blocks (deadline, Classroom URLs, Drive .pka link) are still empty, so pages use generic Classroom links. Picker not yet tested by a student account.",
+    "key_files": [
+      "index.html (settings block at bottom: deadline, finalPostUrl, starterPkaUrl)",
+      "cyberpatriot.html (settings: trainingImages, deadline, classroomUrl)",
+      "packet-tracer-iot.html (settings: starterDriveUrl, classroomAssignmentUrl)",
+      "teacher/classroom-posts.md (private, git-ignored)",
+      "teacher/teacher-guide.md (private, answer keys)",
+      "tools/check-site.cjs (link/anchor check)"
+    ],
+    "last_change": "Initial commit and GitHub Pages publish on 2026-12-14.",
+    "next_action": "Fill the settings blocks with the deadline and the Semester Final post URL, run node tools/check-site.cjs, commit, and push after the user says 'Push it live'."
+  },
+  "updated": "2026-12-14"
+}

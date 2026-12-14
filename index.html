@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="favicon.png">
+<meta name="theme-color" content="#0d1726">
+<meta name="description" content="BeakSquad semester final: complete any 2 of 4 options.">
+<title>BeakSquad Semester Final Exam</title>
+<style>
+  :root{color-scheme:dark;--base:#0d1726;--panel:#14243a;--deep:#101e32;--edge:#3b4f6b;--text:#f2f6fc;--muted:#becce0;--blue:#a8e5fd;--gold:#f9d77c;--green:#a9e5c7;--pink:#f5b8d0}
+  *{box-sizing:border-box}
+  html{scroll-padding-top:1rem}
+  @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+  body{margin:0;background:var(--base);color:var(--text);font:1rem/1.55 system-ui,sans-serif}
+  header{background:radial-gradient(ellipse at 85% 8%,#28496a,transparent 68%),#112035;border-bottom:1px solid var(--edge);padding:1.25rem 0 2.2rem}
+  .wrap{width:min(100% - 2rem,72rem);margin-inline:auto}
+  .bar,.actions{display:flex;align-items:center;flex-wrap:wrap;gap:.6rem 1rem}
+  .bar{justify-content:space-between;margin-bottom:1.6rem}
+  .brand{font-weight:780;letter-spacing:.09em;text-transform:uppercase;color:var(--blue)}
+  h1,h2,h3,p{margin-top:0}
+  h1{font-size:clamp(2.4rem,7vw,4.6rem);letter-spacing:-.055em;line-height:1.01;margin-bottom:.65rem}
+  h2{font-size:clamp(1.5rem,4vw,2rem);letter-spacing:-.025em;line-height:1.18;margin-bottom:.45rem}
+  h3{font-size:1.16rem;line-height:1.25;margin-bottom:.5rem}
+  .intro,.hint,.level p,.option p,footer,td small{color:var(--muted)}
+  .due{color:var(--gold);font-weight:650;margin-bottom:1.1rem}
+  a{color:var(--blue);text-underline-offset:.2em}
+  :focus-visible{outline:3px solid var(--blue);outline-offset:4px}
+  .skip{position:absolute;top:-8rem;left:1rem;padding:.6rem;background:var(--base)}
+  .skip:focus{top:.5rem;z-index:2}
+  .button,button{display:inline-flex;align-items:center;gap:.4rem;min-height:2.75rem;padding:.5rem .8rem;border:1px solid #507096;border-radius:.55rem;background:#233a58;color:var(--text);text-decoration:none;font:inherit;font-weight:670;cursor:pointer}
+  .button:hover,button:hover{background:#325274}
+  .primary{color:#122238;background:var(--blue);border-color:var(--blue)}
+  .primary:hover{background:#dcf4ff}
+  main{display:grid;gap:1rem;padding-block:1rem 2rem}
+  section{border:1px solid var(--edge);background:var(--panel);padding:clamp(1rem,3vw,1.65rem);border-radius:1rem}
+  .options,.levels,.routes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15.5rem),1fr));gap:.85rem}
+  .levels,.routes{grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr))}
+  .option,.level,.route,details,.plan-card{border:1px solid var(--edge);border-radius:.75rem;padding:.95rem;background:var(--deep)}
+  .option{display:flex;flex-direction:column;border-top:4px solid var(--c,var(--blue))}
+  .option[data-opt=cyber]{--c:var(--blue)}
+  .option[data-opt=pt]{--c:var(--green)}
+  .option[data-opt=web]{--c:var(--gold)}
+  .option[data-opt=test]{--c:var(--pink)}
+  .option .num{font-size:.85rem;font-weight:760;letter-spacing:.06em;text-transform:uppercase;color:var(--c)}
+  .option .meta{font-size:.9rem}
+  .option .row{margin-top:auto;display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;padding-top:.6rem}
+  .pick{display:inline-flex;align-items:center;gap:.5rem;min-height:2.75rem;padding:.45rem .75rem;border:1px solid var(--c);border-radius:.55rem;font-weight:700;cursor:pointer}
+  .pick input{accent-color:var(--blue);width:1.15rem;height:1.15rem;margin:0}
+  .option.picked{box-shadow:0 0 0 2px var(--c) inset;background:#13263f}
+  .option.picked .pick{background:var(--c);color:#122238}
+  #pick-status{font-weight:700;margin:.9rem 0 0}
+  #pick-status.ok{color:var(--green)}
+  #pick-status.extra{color:var(--gold)}
+  #plan[hidden]{display:none}
+  .plan-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr));gap:.85rem}
+  .plan-card h3{color:var(--blue)}
+  .check{display:flex;gap:.6rem;align-items:baseline;margin:.4rem 0;cursor:pointer}
+  .check input{accent-color:var(--blue);width:1rem;height:1rem;flex:none;margin:0}
+  .level{border-top:3px solid var(--blue)}
+  .level:nth-child(2){border-top-color:var(--green)}
+  .level:nth-child(3){border-top-color:var(--gold)}
+  .level span{display:block;color:var(--blue);font-size:.9rem;font-weight:720;margin-bottom:.3rem}
+  .level:nth-child(2) span{color:var(--green)}
+  .level:nth-child(3) span{color:var(--gold)}
+  .level p:last-child,.route p:last-child,details p:last-child{margin-bottom:0}
+  details{margin-top:.8rem}
+  summary{font-weight:720;color:var(--blue);cursor:pointer}
+  details[open]>summary{margin-bottom:.7rem}
+  ol,ul{padding-left:1.4rem;margin:.4rem 0 .85rem}
+  li+li{margin-top:.32rem}
+  code{color:var(--blue);overflow-wrap:anywhere}
+  .tag{display:inline-block;font-size:.8rem;font-weight:740;padding:.1rem .5rem;border-radius:99rem;background:#233a58;color:var(--c,var(--blue));margin-left:.4rem;vertical-align:middle}
+  .table-wrap{overflow-x:auto}
+  table{width:100%;border-collapse:collapse;font-size:.95rem}
+  th,td{text-align:left;padding:.55rem .6rem;border-bottom:1px solid var(--edge);vertical-align:top}
+  th{color:var(--blue);font-weight:720}
+  fieldset{min-width:0;margin:.95rem 0;padding:.65rem .85rem;border:1px solid var(--edge);border-radius:.55rem}
+  legend{padding-inline:.35rem;font-weight:740}
+  .questions li+li{margin-top:.8rem}
+  .questions label{display:block;font-weight:570}
+  textarea{display:block;width:100%;margin-top:.35rem;min-height:4rem;padding:.55rem;background:var(--base);color:var(--text);border:1px solid #597593;border-radius:.4rem;resize:vertical;font:inherit}
+  [role=status]{margin:.65rem 0 0}
+  footer{padding-bottom:1.6rem;font-size:.91rem}
+  @media print{header,nav,.pick,button{display:none!important}body{background:#fff;color:#000}section{border-color:#999;background:#fff}a{color:#000}}
+</style>
+</head>
+<body>
+<a class="skip" href="#choose">Skip to choosing your options</a>
+<header>
+  <div class="wrap">
+    <div class="bar"><span class="brand">BeakSquad · Semester Final</span><a id="classroom-top" href="https://classroom.google.com/">Google Classroom</a></div>
+    <h1>Pick 2 of 4</h1>
+    <p class="intro">Choose any <strong>two</strong> options below and finish both. Everything you need to download, and where to turn it in, is on this page.</p>
+    <p class="due" id="due">Check Google Classroom for your final exam deadline.</p>
+    <nav class="actions" aria-label="Page sections">
+      <a class="button primary" href="#choose">1 · Choose your 2</a>
+      <a class="button" href="#downloads">2 · Downloads</a>
+      <a class="button" href="#turn-in">3 · Turn in</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap" id="main">
+
+  <section id="choose" aria-labelledby="choose-title">
+    <h2 id="choose-title">1 · Choose your two options</h2>
+    <p class="hint">Tap <strong>Pick this</strong> on two cards. Your plan and checklist appear below and are saved in this browser.</p>
+    <div class="options">
+      <article class="option" data-opt="cyber">
+        <span class="num">Option A</span>
+        <h3>CyberPatriot image</h3>
+        <p>Bring a <strong>Training Round 2</strong> image you have <strong>never worked on before</strong> to 100%, then answer 5 VM setup questions.</p>
+        <p class="meta">Needs: lab PC with VMware · ~60–90 min after download</p>
+        <div class="row">
+          <label class="pick"><input type="checkbox" value="cyber"> Pick this</label>
+          <a href="#cyber">Details</a>
+        </div>
+      </article>
+      <article class="option" data-opt="pt">
+        <span class="num">Option B</span>
+        <h3>Packet Tracer lab</h3>
+        <p>Finish <strong>1.4.2 Add IoT Devices</strong>: join a wireless sensor, wire a sprinkler, and verify both on the Home Gateway.</p>
+        <p class="meta">Needs: Cisco Packet Tracer · ~30–45 min</p>
+        <div class="row">
+          <label class="pick"><input type="checkbox" value="pt"> Pick this</label>
+          <a href="#packet-tracer">Details</a>
+        </div>
+      </article>
+      <article class="option" data-opt="web">
+        <span class="num">Option C</span>
+        <h3>HTML/CSS web page</h3>
+        <p>Build your own web page on a topic you choose. Add JavaScript for Level 3.</p>
+        <p class="meta">Needs: CodeHS or any code editor · ~45–90 min</p>
+        <div class="row">
+          <label class="pick"><input type="checkbox" value="web"> Pick this</label>
+          <a href="#web">Details</a>
+        </div>
+      </article>
+      <article class="option" data-opt="test">
+        <span class="num">Option D</span>
+        <h3>Sub A + Sub B open-note test</h3>
+        <p>Answer 14 short questions on securing a system and how data travels. Notes allowed.</p>
+        <p class="meta">Needs: this page + your notes · ~30–45 min</p>
+        <div class="row">
+          <label class="pick"><input type="checkbox" value="test"> Pick this</label>
+          <a href="#open-note">Details</a>
+        </div>
+      </article>
+    </div>
+    <p id="pick-status" role="status">You have picked 0 of 2.</p>
+  </section>
+
+  <section id="plan" aria-labelledby="plan-title" hidden>
+    <h2 id="plan-title">Your plan</h2>
+    <p class="hint">Check off each item as you finish. Attach everything to the <strong>Semester Final</strong> post in Classroom.</p>
+    <div class="plan-grid" id="plan-cards"></div>
+  </section>
+
+  <section id="cyber" aria-labelledby="cyber-title" style="--c:var(--blue)">
+    <h2 id="cyber-title">Option A · CyberPatriot image <span class="tag">Training Round 2</span></h2>
+    <p>Use the Training Round 2 image you personally have <strong>not</strong> worked on before. Start it yourself, finish it to <strong>100%</strong>, and take a new scoring-report screenshot. Then answer the 5-question VM setup check on the CyberPatriot page.</p>
+    <ul>
+      <li>Get the image from <strong>BeakHub</strong> with the training access details in Classroom.</li>
+      <li>Extract with the approved 7-Zip, open the <code>.vmx</code> in VMware Workstation Pro, and read the ReadMe.</li>
+      <li>Screenshot the CyberPatriot Scoring Report with the image title and 100% readable.</li>
+    </ul>
+    <div class="actions">
+      <a class="button primary" href="cyberpatriot.html">Open the CyberPatriot page &amp; skills check</a>
+      <a class="button" href="https://clos2go.github.io/beaksquad-hub/">Open BeakHub</a>
+      <a href="https://clos2go.github.io/beaksquad-q2-hub/#cypat">Q2 CyberPatriot track</a>
+    </div>
+  </section>
+
+  <section id="packet-tracer" aria-labelledby="pt-title" style="--c:var(--green)">
+    <h2 id="pt-title">Option B · Packet Tracer lab <span class="tag">1.4.2</span></h2>
+    <div class="routes">
+      <article class="route">
+        <h3>1.4.2 Add IoT Devices in Packet Tracer</h3>
+        <p>Download the starter <code>.pka</code>, explore a prebuilt smart home, add a wireless Wind Detector and a wired Smart Sprinkler with a Water Meter, and verify them on the Home Gateway dashboard.</p>
+        <a class="button primary" href="packet-tracer-iot.html">Open the IoT lab guide</a>
+      </article>
+      <article class="route">
+        <h3>Warm-up (optional)</h3>
+        <p>New to Packet Tracer? Try 1.1.6 Logical and Physical Mode Exploration on the Q2 Cisco track first, then take the 5-question navigation check below.</p>
+        <a class="button" href="https://clos2go.github.io/beaksquad-q2-hub/#cisco">Open Q2 Cisco track</a>
+      </article>
+    </div>
+    <details>
+      <summary>Packet Tracer navigation check · 5 short answers (if your teacher asks)</summary>
+      <form id="pt-test" data-draft="beaksquad-pt-final-2026-" data-download="FINAL_PacketTracerSkills_LastName.txt" data-title="BeakSquad Packet Tracer Navigation Skills Check">
+        <ol class="questions">
+          <li><label for="pt1">Which workspace would you use to see how devices are connected in a diagram?</label><textarea required id="pt1" rows="2"></textarea></li>
+          <li><label for="pt2">Which workspace would you use to find a device in a wiring closet or rack?</label><textarea required id="pt2" rows="2"></textarea></li>
+          <li><label for="pt3">Where do you click inside a PC to see its IPv4 address? Name the tab and the tool.</label><textarea required id="pt3" rows="2"></textarea></li>
+          <li><label for="pt4">You want to test whether your PC can reach 192.168.0.1. Which tool inside the PC would you open, and what would you type?</label><textarea required id="pt4" rows="2"></textarea></li>
+          <li><label for="pt5">Which menu action saves a separate copy of the Packet Tracer starter under your own filename?</label><textarea required id="pt5" rows="2"></textarea></li>
+        </ol>
+        <button class="primary" type="submit">Download my Packet Tracer answers</button>
+        <p class="hint" role="status"></p>
+      </form>
+    </details>
+  </section>
+
+  <section id="web" aria-labelledby="web-title" style="--c:var(--gold)">
+    <h2 id="web-title">Option C · HTML/CSS web page</h2>
+    <p class="hint">Pick the level that matches your work. Level 2 is the target. Level 3 includes everything in Level 2.</p>
+    <div class="levels">
+      <article class="level">
+        <span>Level 1 · Baseline</span>
+        <h3>Complete three CodeHS activities</h3>
+        <p>Finish every exercise in these Hour of Code assignments. Check that each progress page shows completion and your name.</p>
+        <ol>
+          <li><a href="https://codehs.com/lms/assignment/243251913">Web Design with CodeHS</a></li>
+          <li><a href="https://codehs.com/lms/assignment/239681407">Creating Apps with JavaScript</a></li>
+          <li><a href="https://codehs.com/lms/assignment/239681431">JavaScript Graphics Art</a></li>
+        </ol>
+        <p><strong>Turn in</strong> three progress screenshots. Use the Q2 CodeHS track if a direct link opens a different course.</p>
+      </article>
+      <article class="level">
+        <span>Level 2 · Original page</span>
+        <h3>Build a static HTML/CSS page</h3>
+        <p>Make one page on a topic you choose: a school club, a hobby, a game guide, or a short how-to.</p>
+        <ul>
+          <li>A browser tab title, one main heading, and at least two content sections with headings.</li>
+          <li>Your own writing, plus a working link or a relevant image with descriptive alt text.</li>
+          <li>CSS for readable text, contrasting colors, and spacing. Check it in a narrow browser window.</li>
+        </ul>
+        <p><strong>Turn in</strong> a shareable project link or a ZIP of your files, plus a screenshot.</p>
+      </article>
+      <article class="level">
+        <span>Level 3 · Interactive page</span>
+        <h3>Add a working JavaScript interaction</h3>
+        <p>Meet Level 2, then give the visitor something to do.</p>
+        <ul>
+          <li>A clearly labeled button or input with a JavaScript click or input event.</li>
+          <li>A visible change: a theme, a score, a result, or showing/hiding a section.</li>
+          <li>Test it more than once, then again after reloading the page.</li>
+        </ul>
+        <p><strong>Turn in</strong> the link or ZIP, before-and-after screenshots, and a one-line note on how to try it.</p>
+      </article>
+    </div>
+    <details>
+      <summary>Before you turn in: check your files</summary>
+      <p>For a ZIP, keep <code>index.html</code> and your CSS, JavaScript, and images together. Open <code>index.html</code> from the unzipped folder and confirm it still works. For a link, open it in a private window to confirm your teacher can see it.</p>
+    </details>
+    <div class="actions"><a href="https://clos2go.github.io/beaksquad-q2-hub/#codehs">Open the Q2 CodeHS track</a></div>
+  </section>
+
+  <section id="open-note" aria-labelledby="test-title" style="--c:var(--pink)">
+    <h2 id="test-title">Option D · Sub A + Sub B open-note test</h2>
+    <p>Use your notes and the assigned CodeHS lessons. Answer in your own words; a short answer is enough. Your answers stay in this tab while it is open. <strong>Download them before you close the tab.</strong></p>
+    <div class="actions">
+      <a href="https://clos2go.github.io/beaksquad-q2-hub/#cypatsub">Review Sub A · Secure the System</a>
+      <a href="https://clos2go.github.io/beaksquad-q2-hub/#ciscosub">Review Sub B · How Your Data Travels</a>
+    </div>
+    <details id="questions-panel">
+      <summary>Open the test · 14 short answers</summary>
+      <form id="test" data-draft="beaksquad-sub-final-2026-" data-download="FINAL_SubAB_LastName.txt" data-title="BeakSquad Sub A + Sub B Open-Note Test">
+        <fieldset>
+          <legend>Sub A · Secure the System</legend>
+          <ol class="questions">
+            <li><label for="a1">What is one job the operating system does when you open a browser, and what is one job the browser does?</label><textarea id="a1" rows="2" required></textarea></li>
+            <li><label for="a2">A classmate finds a free app on an unfamiliar download site. What would you check before installing it, and why?</label><textarea id="a2" rows="2" required></textarea></li>
+            <li><label for="a3">An unfamiliar extension can read and change data on every site. Where would you check its permissions, and what would you do if you do not need it?</label><textarea id="a3" rows="2" required></textarea></li>
+            <li><label for="a4">A shared computer has a daily-use account with administrator access. What access should it have instead, and how does that reduce risk?</label><textarea id="a4" rows="2" required></textarea></li>
+            <li><label for="a5">In the command-line environment from class, give one command to list the current folder’s contents and one to move to its parent folder.</label><textarea id="a5" rows="2" required></textarea></li>
+            <li><label for="a6">In a mock image audit, you find an unfamiliar account. What should you check before changing it, and what would you record in your audit notes?</label><textarea id="a6" rows="2" required></textarea></li>
+          </ol>
+        </fieldset>
+        <fieldset>
+          <legend>Sub B · How Your Data Travels</legend>
+          <ol class="questions" start="7">
+            <li><label for="b1">What is the internet, and how does your home or school router help a device reach it?</label><textarea id="b1" rows="2" required></textarea></li>
+            <li><label for="b2">What does an IP address identify, and how is it different from the domain name you type in a browser?</label><textarea id="b2" rows="2" required></textarea></li>
+            <li><label for="b3">When you type a domain name into your browser, what information does DNS help it find?</label><textarea id="b3" rows="2" required></textarea></li>
+            <li><label for="b4">What does a router use to decide where to forward a packet? Why might packets take different paths?</label><textarea id="b4" rows="2" required></textarea></li>
+            <li><label for="b5">What is a packet? Give one example of a rule or job handled by a network protocol.</label><textarea id="b5" rows="2" required></textarea></li>
+            <li><label for="b6">After the browser has the server’s address, what does it send to the server, and what does it do with the response?</label><textarea id="b6" rows="2" required></textarea></li>
+            <li><label for="b7">Convert binary 1010 to decimal. Show which place values you used.</label><textarea id="b7" rows="2" required></textarea></li>
+            <li><label for="b8">In Trace Your Own Connection, what does one hop in the route output usually represent? What can a trace show you about the trip to a server?</label><textarea id="b8" rows="2" required></textarea></li>
+          </ol>
+        </fieldset>
+        <button class="primary" type="submit">Download my test answers</button>
+        <p class="hint" role="status"></p>
+      </form>
+      <noscript><p>Write your numbered answers in a separate text document and upload it in Classroom.</p></noscript>
+    </details>
+  </section>
+
+  <section id="downloads" aria-labelledby="downloads-title">
+    <h2 id="downloads-title">2 · Downloads and links</h2>
+    <p class="hint">Only get what your two options need. Check that an app is already installed before you download it.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">Option</th><th scope="col">What you need</th><th scope="col">Where to get it</th></tr></thead>
+        <tbody>
+          <tr><td>A · CyberPatriot</td><td>Training Round 2 image archive + extraction password</td><td><a href="https://clos2go.github.io/beaksquad-hub/">BeakHub</a> <small>(access details are in Classroom)</small></td></tr>
+          <tr><td>A · CyberPatriot</td><td>VMware Workstation Pro and 7-Zip</td><td>Already on lab PCs. <small>Blocked? Ask for a teacher-approved workstation.</small></td></tr>
+          <tr><td>A · CyberPatriot</td><td>VM setup skills check (5 answers)</td><td><a href="cyberpatriot.html#skills-check">CyberPatriot page</a> → Download my answers</td></tr>
+          <tr><td>B · Packet Tracer</td><td>Cisco Packet Tracer app</td><td>Lab PCs, or <a href="https://www.netacad.com/">NetAcad</a> → Resources → Download Packet Tracer</td></tr>
+          <tr><td>B · Packet Tracer</td><td>1.4.2 starter <code>.pka</code></td><td id="pka-cell">Attached to the Semester Final post in Classroom</td></tr>
+          <tr><td>C · Web page</td><td>CodeHS activities or an editor</td><td><a href="https://clos2go.github.io/beaksquad-q2-hub/#codehs">Q2 CodeHS track</a> <small>(any editor works for Levels 2–3)</small></td></tr>
+          <tr><td>D · Test</td><td>The 14 questions</td><td><a href="#open-note">On this page</a> → Download my test answers</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="turn-in" aria-labelledby="turn-title">
+    <h2 id="turn-title">3 · Turn in</h2>
+    <p>Open the <strong>Semester Final</strong> assignment in Google Classroom. Choose <strong>+ Add or create → File</strong> (or <strong>Link</strong>) and attach the evidence for <strong>both</strong> options. Click <strong>Turn in</strong> and check that it says <strong>Turned in</strong>.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">Option</th><th scope="col">Attach these</th><th scope="col">Name files like</th></tr></thead>
+        <tbody>
+          <tr><td>A · CyberPatriot</td><td>New 100% scoring report screenshot + skills check answers</td><td><code>FINAL_CyberPatriot_LastName.png</code><br><code>FINAL_SkillsCheck_LastName.txt</code></td></tr>
+          <tr><td>B · Packet Tracer</td><td>Finished <code>.pka</code> + Home Gateway dashboard screenshot (+ completion screen if shown)</td><td><code>PT142_SmartHome_LastName.pka</code><br><code>PT142_Dashboard_LastName.png</code></td></tr>
+          <tr><td>C · Web page</td><td>Project link or ZIP + screenshot(s); Level 1 = three CodeHS progress screenshots</td><td><code>FINAL_WebPage_LastName.zip</code><br><code>FINAL_WebPage_LastName.png</code></td></tr>
+          <tr><td>D · Test</td><td>Downloaded answers file</td><td><code>FINAL_SubAB_LastName.txt</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="margin-top:.9rem"><strong>Private comment (required).</strong> For each option, write 1–2 sentences: what you finished and one detail that proves it worked (a score, a device on the dashboard, a change on your page, or the question you found hardest).</p>
+    <div class="actions"><a id="classroom-link" class="button primary" href="https://classroom.google.com/">Open Google Classroom</a></div>
+  </section>
+</main>
+<footer class="wrap">BeakSquad semester final · Pick 2 of 4 · Turn-in happens in Google Classroom.</footer>
+<script>
+  // Teacher settings: fill these in and push. Leave "" to keep the defaults.
+  const settings = {
+    deadline: "",            // e.g. "Thursday, Dec 18 by 4:00 PM"
+    finalPostUrl: "",        // direct link to the Semester Final assignment in Classroom
+    starterPkaUrl: ""        // optional Drive share link for the 1.4.2 starter .pka
+  };
+  if (settings.deadline) document.querySelector("#due").textContent = "Final exam due: " + settings.deadline;
+  if (settings.finalPostUrl) {
+    for (const id of ["#classroom-link", "#classroom-top"]) document.querySelector(id).href = settings.finalPostUrl;
+  }
+  if (settings.starterPkaUrl) {
+    const cell = document.querySelector("#pka-cell");
+    cell.textContent = "";
+    const a = document.createElement("a");
+    a.href = settings.starterPkaUrl; a.textContent = "Starter .pka on Google Drive";
+    cell.append(a, " or the Semester Final post");
+  }
+
+  // Pick 2 of 4
+  const PLAN = {
+    cyber: { title: "Option A · CyberPatriot", items: [
+      "Downloaded and extracted a Training Round 2 image I have never worked on",
+      "Finished it to 100% and saved a new scoring screenshot",
+      "Downloaded my VM setup skills check answers",
+      "Attached both files to the Semester Final post"], link: ["cyberpatriot.html", "Open CyberPatriot page"] },
+    pt: { title: "Option B · Packet Tracer 1.4.2", items: [
+      "Downloaded the starter .pka and saved my own copy",
+      "Added the Wind Detector, Smart Sprinkler, and Water Meter",
+      "Screenshot shows all three on the Home Gateway dashboard",
+      "Attached my .pka and screenshot to the Semester Final post"], link: ["packet-tracer-iot.html", "Open IoT lab guide"] },
+    web: { title: "Option C · HTML/CSS page", items: [
+      "Chose my level (1, 2, or 3)",
+      "Page meets every checklist item for that level",
+      "Checked my link or ZIP opens correctly",
+      "Attached link/ZIP and screenshot(s) to the Semester Final post"], link: ["#web", "Web page checklist"] },
+    test: { title: "Option D · Sub A + B test", items: [
+      "Answered all 14 questions in my own words",
+      "Downloaded my answers file",
+      "Attached the file to the Semester Final post"], link: ["#open-note", "Go to the test"] }
+  };
+  const store = {
+    get(k) { try { return localStorage.getItem("bsq-final-2026-" + k); } catch { return null; } },
+    set(k, v) { try { localStorage.setItem("bsq-final-2026-" + k, v); } catch {} }
+  };
+  const picks = Array.from(document.querySelectorAll(".pick input"));
+  const status = document.querySelector("#pick-status");
+  const plan = document.querySelector("#plan");
+  const cards = document.querySelector("#plan-cards");
+  const saved = (store.get("picks") || "").split(",").filter(Boolean);
+  for (const p of picks) p.checked = saved.includes(p.value);
+
+  function render() {
+    const chosen = picks.filter(p => p.checked).map(p => p.value);
+    store.set("picks", chosen.join(","));
+    for (const p of picks) p.closest(".option").classList.toggle("picked", p.checked);
+    status.className = chosen.length === 2 ? "ok" : chosen.length > 2 ? "extra" : "";
+    status.textContent = chosen.length === 2 ? "You picked 2 of 2. Your plan is below."
+      : chosen.length > 2 ? "You picked " + chosen.length + ". Only 2 are required. Finish two first."
+      : "You have picked " + chosen.length + " of 2.";
+    cards.textContent = "";
+    for (const key of chosen) {
+      const info = PLAN[key];
+      const card = document.createElement("article");
+      card.className = "plan-card";
+      const h = document.createElement("h3"); h.textContent = info.title; card.append(h);
+      info.items.forEach((text, i) => {
+        const id = key + "-" + i;
+        const label = document.createElement("label"); label.className = "check";
+        const box = document.createElement("input"); box.type = "checkbox";
+        box.checked = store.get("done-" + id) === "1";
+        box.addEventListener("change", () => store.set("done-" + id, box.checked ? "1" : "0"));
+        label.append(box, " " + text); card.append(label);
+      });
+      const a = document.createElement("a"); a.className = "button"; a.href = info.link[0]; a.textContent = info.link[1];
+      card.append(a); cards.append(card);
+    }
+    plan.hidden = chosen.length === 0;
+  }
+  picks.forEach(p => p.addEventListener("change", render));
+  render();
+
+  // Answer forms: keep drafts through a reload, download as a text file.
+  for (const form of document.querySelectorAll("form[data-download]")) {
+    const answers = Array.from(form.querySelectorAll("textarea"));
+    const msg = form.querySelector("[role=status]");
+    for (const answer of answers) {
+      const key = form.dataset.draft + answer.id;
+      try { answer.value = sessionStorage.getItem(key) || ""; } catch {}
+      answer.addEventListener("input", () => {
+        answer.setCustomValidity(""); msg.textContent = "";
+        try { sessionStorage.setItem(key, answer.value); } catch {}
+      });
+    }
+    form.addEventListener("submit", event => {
+      event.preventDefault();
+      const empty = answers.find(a => !a.value.trim());
+      if (empty) { empty.setCustomValidity("Enter your answer before downloading."); empty.reportValidity(); return; }
+      const body = answers.map((a, i) => (i + 1) + ". " + a.labels[0].textContent.trim() + "\n" + a.value.trim()).join("\n\n");
+      const file = new Blob([form.dataset.title + "\n\n", body, "\n"], {type: "text/plain;charset=utf-8"});
+      const url = URL.createObjectURL(file);
+      const link = document.createElement("a");
+      link.href = url; link.download = form.dataset.download;
+      document.body.append(link); link.click(); link.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 2000);
+      msg.textContent = "Downloaded. Replace LastName in the file name, then attach it to the Semester Final post.";
+    });
+  }
+</script>
+</body>
+</html>
