@@ -174,8 +174,8 @@
       <article class="option" data-opt="test">
         <span class="num">Option D</span>
         <h3>Sub A + Sub B open-note test</h3>
-        <p>Answer 14 short questions on securing a system and how data travels. Notes allowed.</p>
-        <p class="meta">Needs: this page + your notes · ~30–45 min</p>
+        <p>Answer 14 short questions on securing a system and how data travels. Paper notes allowed. Taken as a Google Classroom quiz.</p>
+        <p class="meta">Needs: your school Chromebook + paper notes · ~30–45 min</p>
         <div class="row">
           <label class="pick"><input type="checkbox" value="test"> Pick this</label>
           <a href="#open-note">Details</a>
@@ -285,44 +285,24 @@
   </section>
 
   <section id="open-note" aria-labelledby="test-title" style="--c:var(--pink)">
-    <h2 id="test-title">Option D · Sub A + Sub B open-note test</h2>
-    <p>Use your notes and the assigned CodeHS lessons. Answer in your own words; a short answer is enough. Your answers stay in this tab while it is open. <strong>Download them before you close the tab.</strong></p>
+    <h2 id="test-title">Option D · Sub A + Sub B open-note test <span class="tag" id="quiz-tag">Coming soon</span></h2>
+    <p id="quiz-status">The test will be posted in Google Classroom as <strong>FINAL 📝 Sub A + Sub B Open-Note Test</strong>. Check Classroom on your exam day.</p>
+    <ul>
+      <li><strong>Use your school Chromebook.</strong> The quiz runs in Locked mode, so it only opens on a school Chromebook and you can't open other tabs.</li>
+      <li><strong>Bring paper notes.</strong> Printed or handwritten notes are allowed. Websites and digital notes are blocked during the quiz.</li>
+      <li><strong>One sitting.</strong> If you leave Locked mode, your teacher gets notified. Raise your hand if something goes wrong.</li>
+      <li>Your answers save in Google Forms when you click <strong>Submit</strong>. There is nothing to download or attach.</li>
+    </ul>
+    <details>
+      <summary>Study before the test: what it covers</summary>
+      <p><strong>Sub A · Secure the System:</strong> operating systems and browsers, app safety, browser extensions, user accounts and admin access, command-line basics, auditing accounts on an image.</p>
+      <p><strong>Sub B · How Your Data Travels:</strong> the internet and routers, IP addresses and domains, DNS, routing, packets and protocols, loading a web page, binary to decimal, traceroute hops.</p>
+    </details>
     <div class="actions">
+      <a class="button primary" id="quiz-link" hidden>Open the test in Google Classroom</a>
       <a href="https://clos2go.github.io/beaksquad-q2-hub/#cypatsub">Review Sub A · Secure the System</a>
       <a href="https://clos2go.github.io/beaksquad-q2-hub/#ciscosub">Review Sub B · How Your Data Travels</a>
     </div>
-    <details id="questions-panel">
-      <summary>Open the test · 14 short answers</summary>
-      <form id="test" data-draft="beaksquad-sub-final-2026-" data-download="FINAL_SubAB_LastName.txt" data-title="BeakSquad Sub A + Sub B Open-Note Test">
-        <fieldset>
-          <legend>Sub A · Secure the System</legend>
-          <ol class="questions">
-            <li><label for="a1">What is one job the operating system does when you open a browser, and what is one job the browser does?</label><textarea id="a1" rows="2" required></textarea></li>
-            <li><label for="a2">A classmate finds a free app on an unfamiliar download site. What would you check before installing it, and why?</label><textarea id="a2" rows="2" required></textarea></li>
-            <li><label for="a3">An unfamiliar extension can read and change data on every site. Where would you check its permissions, and what would you do if you do not need it?</label><textarea id="a3" rows="2" required></textarea></li>
-            <li><label for="a4">A shared computer has a daily-use account with administrator access. What access should it have instead, and how does that reduce risk?</label><textarea id="a4" rows="2" required></textarea></li>
-            <li><label for="a5">In the command-line environment from class, give one command to list the current folder’s contents and one to move to its parent folder.</label><textarea id="a5" rows="2" required></textarea></li>
-            <li><label for="a6">In a mock image audit, you find an unfamiliar account. What should you check before changing it, and what would you record in your audit notes?</label><textarea id="a6" rows="2" required></textarea></li>
-          </ol>
-        </fieldset>
-        <fieldset>
-          <legend>Sub B · How Your Data Travels</legend>
-          <ol class="questions" start="7">
-            <li><label for="b1">What is the internet, and how does your home or school router help a device reach it?</label><textarea id="b1" rows="2" required></textarea></li>
-            <li><label for="b2">What does an IP address identify, and how is it different from the domain name you type in a browser?</label><textarea id="b2" rows="2" required></textarea></li>
-            <li><label for="b3">When you type a domain name into your browser, what information does DNS help it find?</label><textarea id="b3" rows="2" required></textarea></li>
-            <li><label for="b4">What does a router use to decide where to forward a packet? Why might packets take different paths?</label><textarea id="b4" rows="2" required></textarea></li>
-            <li><label for="b5">What is a packet? Give one example of a rule or job handled by a network protocol.</label><textarea id="b5" rows="2" required></textarea></li>
-            <li><label for="b6">After the browser has the server’s address, what does it send to the server, and what does it do with the response?</label><textarea id="b6" rows="2" required></textarea></li>
-            <li><label for="b7">Convert binary 1010 to decimal. Show which place values you used.</label><textarea id="b7" rows="2" required></textarea></li>
-            <li><label for="b8">In Trace Your Own Connection, what does one hop in the route output usually represent? What can a trace show you about the trip to a server?</label><textarea id="b8" rows="2" required></textarea></li>
-          </ol>
-        </fieldset>
-        <button class="primary" type="submit">Download my test answers</button>
-        <p class="hint" role="status"></p>
-      </form>
-      <noscript><p>Write your numbered answers in a separate text document and upload it in Classroom.</p></noscript>
-    </details>
   </section>
 
   <section id="downloads" aria-labelledby="downloads-title">
@@ -338,7 +318,7 @@
           <tr><td>B · Packet Tracer</td><td>Cisco Packet Tracer app</td><td>Lab PCs, or <a href="https://www.netacad.com/">NetAcad</a> → Resources → Download Packet Tracer</td></tr>
           <tr><td>B · Packet Tracer</td><td>1.4.2 starter <code>.pka</code></td><td id="pka-cell">Attached to the Semester Final post in Classroom</td></tr>
           <tr><td>C · Web page</td><td>CodeHS activities or an editor</td><td><a href="https://clos2go.github.io/beaksquad-q2-hub/#codehs">Q2 CodeHS track</a> <small>(any editor works for Levels 2–3)</small></td></tr>
-          <tr><td>D · Test</td><td>The 14 questions</td><td><a href="#open-note">On this page</a> → Download my test answers</td></tr>
+          <tr><td>D · Test</td><td>Your school Chromebook + paper notes</td><td>Quiz in Google Classroom (<a href="#open-note">details</a>). Nothing to download.</td></tr>
         </tbody>
       </table>
     </div>
@@ -354,7 +334,7 @@
           <tr><td>A · CyberPatriot</td><td>New 100% scoring report screenshot + skills check answers</td><td><code>FINAL_CyberPatriot_LastName.png</code><br><code>FINAL_SkillsCheck_LastName.txt</code></td></tr>
           <tr><td>B · Packet Tracer</td><td>Finished <code>.pka</code> + Home Gateway dashboard screenshot (+ completion screen if shown)</td><td><code>PT142_SmartHome_LastName.pka</code><br><code>PT142_Dashboard_LastName.png</code></td></tr>
           <tr><td>C · Web page</td><td>Project link or ZIP + screenshot(s); Level 1 = three CodeHS progress screenshots</td><td><code>FINAL_WebPage_LastName.zip</code><br><code>FINAL_WebPage_LastName.png</code></td></tr>
-          <tr><td>D · Test</td><td>Downloaded answers file</td><td><code>FINAL_SubAB_LastName.txt</code></td></tr>
+          <tr><td>D · Test</td><td>Nothing to attach. Click <strong>Submit</strong> in the Classroom quiz.</td><td>—</td></tr>
         </tbody>
       </table>
     </div>
@@ -368,9 +348,17 @@
   const settings = {
     deadline: "",            // overrides the due line, e.g. "Friday, Dec 18 by 4:00 PM"
     finalPostUrl: "",        // direct link to the Semester Final assignment in Classroom
+    quizUrl: "",             // link to the Sub A + B quiz in Classroom; fills the button and clears "Coming soon"
     starterPkaUrl: "https://drive.google.com/file/d/1cj93ZH7z7dsW16tW7O7PNFfDGrlnyerX/view?usp=sharing"        // Drive share link for the 1.4.2 starter .pka
   };
   if (settings.deadline) document.querySelector("#due").textContent = "Final exam due: " + settings.deadline;
+
+  if (settings.quizUrl) {
+    const q = document.querySelector("#quiz-link");
+    q.href = settings.quizUrl; q.hidden = false;
+    document.querySelector("#quiz-tag").textContent = "Open in Classroom";
+    document.querySelector("#quiz-status").innerHTML = "Open the test in Google Classroom on your school Chromebook: <strong>FINAL 📝 Sub A + Sub B Open-Note Test</strong>.";
+  }
 
   // Highlight today's exam day and dim past days (uses the student's local date).
   const now = new Date();
@@ -410,9 +398,9 @@
       "Checked my link or ZIP opens correctly",
       "Attached link/ZIP and screenshot(s) to the Semester Final post"], link: ["#web", "Web page checklist"] },
     test: { title: "Option D · Sub A + B test", items: [
-      "Answered all 14 questions in my own words",
-      "Downloaded my answers file",
-      "Attached the file to the Semester Final post"], link: ["#open-note", "Go to the test"] }
+      "Brought paper notes and my school Chromebook",
+      "Opened the test in Google Classroom (Locked mode)",
+      "Answered all 14 questions and clicked Submit"], link: ["#open-note", "Test details"] }
   };
   const store = {
     get(k) { try { return localStorage.getItem("bsq-final-2026-" + k); } catch { return null; } },
