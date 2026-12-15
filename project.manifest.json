@@ -6,7 +6,7 @@
   "status": "active",
   "summary": "Student dashboard for the semester final: pick 2 of 4 options (A CyberPatriot Training Round 2 image, B Packet Tracer 1.4.2 IoT lab, C HTML/CSS page, D Sub A+B open-note test as a Locked-mode Classroom quiz), with exam schedule, downloads, and one Classroom turn-in. Static site on GitHub Pages; private teacher guide, keys, Classroom copy and Forms script in teacher/ (git-ignored).",
   "local_path": "/Users/bksqd01/Desktop/BekSqdHQ2026/beaksquad-final-exam",
-  "next_action": "Open the Quiz builder (Apps Script) link, Run buildSubABQuiz, allow Forms access, then attach the new form to a Classroom Quiz assignment with Locked mode on (5 min).",
+  "next_action": "Open the Quiz builder (Apps Script), run buildNavQuiz to preview the 50-question draft form, and mark any questions to change in teacher/nav-quiz-50.md (5 min).",
   "links": [
     {
       "label": "Live site",
@@ -32,6 +32,11 @@
       "label": "Quiz builder (Apps Script)",
       "kind": "apps_script",
       "url": "https://script.google.com/d/1G-Ywpkmr3Cy6ywHLUW-ONebhmNHx5p_ANU5FF19Fu4MoDUfPg9O8Zjvm/edit"
+    },
+    {
+      "label": "Navigation quiz key (private)",
+      "kind": "doc",
+      "url": "teacher/nav-quiz-50.md"
     },
     {
       "label": "Classroom copy (private)",
@@ -87,6 +92,7 @@
   "kanban": {
     "wip_limit": 3,
     "backlog": [
+      "Decide: navigation quiz replaces Option D or is a separate quiz for everyone",
       "Spanish (ES) version of the student pages",
       "Real CyberPatriot Training Round 2 image names in cyberpatriot.html",
       "Decide policy if a student turns in 3 options",
@@ -98,6 +104,7 @@
       "Post Classroom materials, assignment, and announcement (Semester Final posted in one class)"
     ],
     "done": [
+      "Drafted 50-question auto-graded class navigation quiz (buildNavQuiz)",
       "Reworded the 14 Sub A+B questions + key; quiz builder script created in school account via clasp",
       "Option D moved off the public page: Google Forms quiz in Classroom with Locked mode (site says coming soon)",
       "Starter .pka uploaded to Drive (anyone with link) and linked on the site",
@@ -106,8 +113,7 @@
       "Codex draft moved into its own project folder and renamed",
       "Pick 2 of 4 dashboard with saved picks and per-option checklist",
       "Downloads table and one Semester Final turn-in table",
-      "CyberPatriot and IoT pages updated for Training Round 2 and the single final post",
-      "Private teacher guide with suggested 50/50 grading"
+      "CyberPatriot and IoT pages updated for Training Round 2 and the single final post"
     ]
   },
   "ai_trail": [
@@ -166,11 +172,19 @@
       "role": "coder",
       "where": "FINALEXAM chat",
       "summary": "Reworded quiz questions and key; created quiz builder Apps Script via clasp for the user to run."
+    },
+    {
+      "date": "2026-12-14",
+      "tool": "Claude Code",
+      "account": "school",
+      "role": "coder",
+      "where": "FINALEXAM chat",
+      "summary": "Wrote 50-question class navigation quiz and its Forms builder; pushed to Apps Script."
     }
   ],
   "handoff": {
     "goal": "Students open one page, pick 2 of 4 final options, find every download, and turn in both on one Semester Final Classroom assignment (Option D is its own Locked-mode quiz). Finals run Tue 12/15 to Fri 12/18; everything is due Fri 12/18.",
-    "current_state": "Live on GitHub Pages and verified. index.html: exam schedule (highlights today), pick-2 picker with saved checklists, options A–D, downloads table, turn-in table. Option D shows 'Coming soon' and no questions (removed from the public page 2026-12-14; still in git history). cyberpatriot.html: Option A steps + 5-question VM check (downloads .txt). packet-tracer-iot.html: Option B guide. Starter .pka is in school Drive '2026 Semester Final · Pick 2 of 4/01 Student Downloads', shared anyone-with-link, and linked on both pages. Still blank: finalPostUrl and quizUrl in index.html, classroomUrl/trainingImages in cyberpatriot.html, classroomAssignmentUrl in packet-tracer-iot.html. Classroom: Semester Final assignment posted in one class (Option D says coming soon); materials post, announcement, and the quiz not posted yet. Questions reworded 2026-12-14 (old wording was public). Apps Script project 'FINAL Sub A+B Quiz Builder' exists in the school account (clasp project in teacher/quiz-script/); the form is built when the user runs buildSubABQuiz.",
+    "current_state": "Live on GitHub Pages and verified. index.html: exam schedule (highlights today), pick-2 picker with saved checklists, options A–D, downloads table, turn-in table. Option D shows 'Coming soon' and no questions (removed from the public page 2026-12-14; still in git history). cyberpatriot.html: Option A steps + 5-question VM check (downloads .txt). packet-tracer-iot.html: Option B guide. Starter .pka is in school Drive '2026 Semester Final · Pick 2 of 4/01 Student Downloads', shared anyone-with-link, and linked on both pages. Still blank: finalPostUrl and quizUrl in index.html, classroomUrl/trainingImages in cyberpatriot.html, classroomAssignmentUrl in packet-tracer-iot.html. Classroom: Semester Final assignment posted in one class (Option D says coming soon); materials post, announcement, and the quiz not posted yet. Questions reworded 2026-12-14 (old wording was public). Apps Script project 'FINAL Sub A+B Quiz Builder' exists in the school account (clasp project in teacher/quiz-script/); the form is built when the user runs buildSubABQuiz. New: a 50-question multiple-choice 'class navigation' quiz draft (platforms, Classroom, artifacts, hotkeys, VMs, OS, networking, Windows skills, help-yourself), auto-graded; builder function buildNavQuiz in the same Apps Script project. Not yet decided whether it replaces the Sub A+B test as Option D.",
     "key_files": [
       "index.html (settings block at bottom: deadline, finalPostUrl, quizUrl, starterPkaUrl)",
       "cyberpatriot.html (settings: trainingImages, deadline, classroomUrl)",
@@ -179,10 +193,11 @@
       "teacher/teacher-guide.md (private: grading table, answer keys)",
       "teacher/build-subab-quiz.gs (private: Apps Script that builds the Sub A+B form)",
       "tools/check-site.cjs (run before every commit)",
-      "teacher/quiz-script/ (private clasp project: Code.js = build-subab-quiz.gs)"
+      "teacher/quiz-script/ (private clasp project: Code.js = build-subab-quiz.gs)",
+      "teacher/nav-quiz-50.md (private: 50-question navigation quiz with answers)"
     ],
     "last_change": "Pushed 2026-12-14: Option D switched to a Classroom quiz (questions removed from the site). Earlier pushes: exam schedule, Friday due date, Drive .pka link.",
-    "next_action": "Open the Quiz builder (Apps Script) link, Run buildSubABQuiz, allow Forms access, then attach the new form to a Classroom Quiz assignment with Locked mode on (5 min)."
+    "next_action": "Open the Quiz builder (Apps Script), run buildNavQuiz to preview the 50-question draft form, and mark any questions to change in teacher/nav-quiz-50.md (5 min)."
   },
   "updated": "2026-12-14"
 }
