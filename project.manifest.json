@@ -6,7 +6,7 @@
   "status": "active",
   "summary": "Student dashboard for the semester final: pick 2 of 4 options (A CyberPatriot Training Round 2 image, B Packet Tracer 1.4.2 IoT lab, C HTML/CSS page, D Sub A+B open-note test as a Locked-mode Classroom quiz), with exam schedule, downloads, and one Classroom turn-in. Static site on GitHub Pages; private teacher guide, keys, Classroom copy and Forms script in teacher/ (git-ignored).",
   "local_path": "/Users/bksqd01/Desktop/BekSqdHQ2026/beaksquad-final-exam",
-  "next_action": "Open the Quiz builder (Apps Script), run buildOptionDQuiz, review the form, then attach it to a Classroom Quiz assignment with Locked mode on and send the quiz link here (5 min).",
+  "next_action": "Follow teacher/classroom-posts.md section 5: shuffle questions, release grades later, then post the Option D quiz to all classes with Locked mode and topic FinalExamSemA (5–10 min).",
   "links": [
     {
       "label": "Live site",
@@ -187,6 +187,14 @@
       "role": "coder",
       "where": "FINALEXAM chat",
       "summary": "Merged 14 Sub A/B multiple-choice questions into the class-skills quiz as Option D (64 questions); updated site, copy, guide."
+    },
+    {
+      "date": "2026-12-17",
+      "tool": "Claude Code",
+      "account": "school",
+      "role": "coder",
+      "where": "FINALEXAM chat",
+      "summary": "Wrote step-by-step for publishing the Option D quiz to all classes (shuffle, Locked mode, topic FinalExamSemA)."
     }
   ],
   "handoff": {
@@ -204,7 +212,7 @@
       "teacher/option-d-quiz.md (private: 64-question Option D quiz with answers)"
     ],
     "last_change": "Pushed 2026-12-14: site Option D describes the merged 64-question quiz (still 'Coming soon' until quizUrl is set).",
-    "next_action": "Open the Quiz builder (Apps Script), run buildOptionDQuiz, review the form, then attach it to a Classroom Quiz assignment with Locked mode on and send the quiz link here (5 min)."
+    "next_action": "Follow teacher/classroom-posts.md section 5: shuffle questions, release grades later, then post the Option D quiz to all classes with Locked mode and topic FinalExamSemA (5–10 min)."
   },
   "updated": "2026-12-14"
 }
