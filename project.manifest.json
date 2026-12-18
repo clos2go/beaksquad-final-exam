@@ -6,7 +6,7 @@
   "status": "active",
   "summary": "Student dashboard for the semester final: pick 2 of 4 options (A CyberPatriot Training Round 2 image, B Packet Tracer 1.4.2 IoT lab, C HTML/CSS page, D Sub A+B open-note test as a Locked-mode Classroom quiz), with exam schedule, downloads, and one Classroom turn-in. Static site on GitHub Pages; private teacher guide, keys, Classroom copy and Forms script in teacher/ (git-ignored).",
   "local_path": "/Users/bksqd01/Desktop/BekSqdHQ2026/beaksquad-final-exam",
-  "next_action": "Run buildOptionDQuiz20 in the Quiz builder, then post it as a Quiz assignment to all classes (Locked mode, topic FinalExamSemA) per teacher/classroom-posts.md section 5.",
+  "next_action": "Run buildOptionDQuiz20 or buildOptionDQuiz30 in the Quiz builder, then post that form as a Quiz assignment to all classes (Locked mode, topic FinalExamSemA) per teacher/classroom-posts.md section 5.",
   "links": [
     {
       "label": "Live site",
@@ -42,6 +42,11 @@
       "label": "Option D 20-question key (private)",
       "kind": "doc",
       "url": "teacher/option-d-quiz-20.md"
+    },
+    {
+      "label": "Option D 30-question key (private)",
+      "kind": "doc",
+      "url": "teacher/option-d-quiz-30.md"
     },
     {
       "label": "Classroom copy (private)",
@@ -108,7 +113,7 @@
       "Post Classroom materials, assignment, and announcement (Semester Final posted in one class)"
     ],
     "done": [
-      "Option D short version: 20 of the 64 questions (buildOptionDQuiz20, shuffled)",
+      "Option D short versions: 20 and 30 of the 64 questions (buildOptionDQuiz20/30, shuffled)",
       "Option D merged: 64-question quiz (50 class skills + 14 Sub A/B), site text updated",
       "Drafted 50-question auto-graded class navigation quiz (buildNavQuiz)",
       "Reworded the 14 Sub A+B questions + key; quiz builder script created in school account via clasp",
@@ -207,12 +212,12 @@
       "account": "school",
       "role": "coder",
       "where": "FINALEXAM chat",
-      "summary": "Added 20-question Option D builder (buildOptionDQuiz20) and key; pushed to Apps Script."
+      "summary": "Added 20- and 30-question Option D builders (buildOptionDQuiz20/30) and keys; pushed to Apps Script."
     }
   ],
   "handoff": {
     "goal": "Students open one page, pick 2 of 4 final options, find every download, and turn in both on one Semester Final Classroom assignment (Option D is its own Locked-mode quiz). Finals run Tue 12/15 to Fri 12/18; everything is due Fri 12/18.",
-    "current_state": "Live on GitHub Pages and verified. index.html: exam schedule (highlights today), pick-2 picker with saved checklists, options A–D, downloads table, turn-in table. Option D shows 'Coming soon' and no questions (removed from the public page 2026-12-14; still in git history). cyberpatriot.html: Option A steps + 5-question VM check (downloads .txt). packet-tracer-iot.html: Option B guide. Starter .pka is in school Drive '2026 Semester Final · Pick 2 of 4/01 Student Downloads', shared anyone-with-link, and linked on both pages. Still blank: finalPostUrl and quizUrl in index.html, classroomUrl/trainingImages in cyberpatriot.html, classroomAssignmentUrl in packet-tracer-iot.html. Classroom: Semester Final assignment posted in one class (Option D says coming soon); materials post, announcement, and the quiz not posted yet. Questions reworded 2026-12-14 (old wording was public). Apps Script project 'FINAL Sub A+B Quiz Builder' exists in the school account (clasp project in teacher/quiz-script/); the form is built when the user runs buildSubABQuiz. Option D is one merged Forms quiz, 'FINAL 📝 Option D: Class Skills + Sub A/B Test': 64 auto-graded multiple-choice questions (50 class skills + 14 Sub A/B, key teacher/option-d-quiz.md), built by buildOptionDQuiz in the 'FINAL Sub A+B Quiz Builder' Apps Script project. buildSubABQuiz (14 short answer) is kept as a backup. Site Option D text describes the merged quiz (live). 2026-12-18: user chose a 20-question version (Forms can't draw a random subset per student): buildOptionDQuiz20 = 13 class skills + 7 Sub A/B, same 20 for everyone, shuffled; key teacher/option-d-quiz-20.md.",
+    "current_state": "Live on GitHub Pages and verified. index.html: exam schedule (highlights today), pick-2 picker with saved checklists, options A–D, downloads table, turn-in table. Option D shows 'Coming soon' and no questions (removed from the public page 2026-12-14; still in git history). cyberpatriot.html: Option A steps + 5-question VM check (downloads .txt). packet-tracer-iot.html: Option B guide. Starter .pka is in school Drive '2026 Semester Final · Pick 2 of 4/01 Student Downloads', shared anyone-with-link, and linked on both pages. Still blank: finalPostUrl and quizUrl in index.html, classroomUrl/trainingImages in cyberpatriot.html, classroomAssignmentUrl in packet-tracer-iot.html. Classroom: Semester Final assignment posted in one class (Option D says coming soon); materials post, announcement, and the quiz not posted yet. Questions reworded 2026-12-14 (old wording was public). Apps Script project 'FINAL Sub A+B Quiz Builder' exists in the school account (clasp project in teacher/quiz-script/); the form is built when the user runs buildSubABQuiz. Option D is one merged Forms quiz, 'FINAL 📝 Option D: Class Skills + Sub A/B Test': 64 auto-graded multiple-choice questions (50 class skills + 14 Sub A/B, key teacher/option-d-quiz.md), built by buildOptionDQuiz in the 'FINAL Sub A+B Quiz Builder' Apps Script project. buildSubABQuiz (14 short answer) is kept as a backup. Site Option D text describes the merged quiz (live). 2026-12-18: user chose a 20-question version (Forms can't draw a random subset per student): buildOptionDQuiz20 = 13 class skills + 7 Sub A/B, same 20 for everyone, shuffled; key teacher/option-d-quiz-20.md. Also buildOptionDQuiz30 (the same 20 + 10 more: 21 class skills + 9 Sub A/B; key teacher/option-d-quiz-30.md).",
     "key_files": [
       "index.html (settings block at bottom: deadline, finalPostUrl, quizUrl, starterPkaUrl)",
       "cyberpatriot.html (settings: trainingImages, deadline, classroomUrl)",
@@ -223,10 +228,11 @@
       "tools/check-site.cjs (run before every commit)",
       "teacher/quiz-script/ (private clasp project: Code.js = build-subab-quiz.gs)",
       "teacher/option-d-quiz.md (private: 64-question Option D quiz with answers)",
-      "teacher/option-d-quiz-20.md (private: 20-question Option D key)"
+      "teacher/option-d-quiz-20.md (private: 20-question Option D key)",
+      "teacher/option-d-quiz-30.md (private: 30-question Option D key)"
     ],
     "last_change": "Pushed 2026-12-14: site Option D describes the merged 64-question quiz (still 'Coming soon' until quizUrl is set).",
-    "next_action": "Run buildOptionDQuiz20 in the Quiz builder, then post it as a Quiz assignment to all classes (Locked mode, topic FinalExamSemA) per teacher/classroom-posts.md section 5."
+    "next_action": "Run buildOptionDQuiz20 or buildOptionDQuiz30 in the Quiz builder, then post that form as a Quiz assignment to all classes (Locked mode, topic FinalExamSemA) per teacher/classroom-posts.md section 5."
   },
   "updated": "2026-12-14"
 }
