@@ -88,6 +88,9 @@
   .day h3{margin-bottom:.35rem}
   .day ul{list-style:none;padding:0;margin:0}
   .day li span{display:inline-block;min-width:5.2rem;color:var(--muted);font-variant-numeric:tabular-nums}
+  .full-exam{border:1px solid var(--gold);border-radius:.75rem;padding:.85rem 1rem;margin:.9rem 0;background:#1b2a3a}
+  .full-exam h3{color:var(--gold)}
+  .full-exam ul{margin-bottom:0}
   .day-note{margin:.45rem 0 0;font-size:.88rem;color:var(--gold)}
   .day.today{border-color:var(--gold);border-left-color:var(--gold);background:#1b2a3a}
   .day.today h3::after{content:" · Today";color:var(--gold)}
@@ -174,8 +177,8 @@
       <article class="option" data-opt="test">
         <span class="num">Option D</span>
         <h3>Class skills + Sub A/B test</h3>
-        <p>64 multiple-choice questions: how to get around this class (platforms, Classroom, VMs, Windows, networking) plus Sub A and Sub B. Paper notes allowed. Taken as a Google Classroom quiz.</p>
-        <p class="meta">Needs: your school Chromebook + paper notes · ~45–60 min</p>
+        <p>30 multiple-choice questions: how to get around this class (platforms, Classroom, VMs, Windows, networking) plus Sub A and Sub B. Paper notes allowed. Taken as a Google Classroom quiz.</p>
+        <p class="meta">Needs: your school Chromebook + paper notes · ~25–35 min</p>
         <div class="row">
           <label class="pick"><input type="checkbox" value="test"> Pick this</label>
           <a href="#open-note">Details</a>
@@ -183,6 +186,7 @@
       </article>
     </div>
     <p id="pick-status" role="status">You have picked 0 of 2.</p>
+    <p class="hint">Didn't finish any of Options A–C? See the <a href="#open-note">full 64-question exam</a> (highest grade 75).</p>
   </section>
 
   <section id="plan" aria-labelledby="plan-title" hidden>
@@ -285,19 +289,27 @@
   </section>
 
   <section id="open-note" aria-labelledby="test-title" style="--c:var(--pink)">
-    <h2 id="test-title">Option D · Class skills + Sub A/B test <span class="tag" id="quiz-tag">Coming soon</span></h2>
-    <p id="quiz-status">The test will be posted in Google Classroom as <strong>FINAL 📝 Option D: Class Skills + Sub A/B Test</strong>. Check Classroom on your exam day.</p>
+    <h2 id="test-title">Option D · Class skills + Sub A/B test <span class="tag" id="quiz-tag">In Classroom</span></h2>
+    <p id="quiz-status">The 30-question test is in Google Classroom. Open it from the assignment on your school Chromebook.</p>
     <ul>
       <li><strong>Use your school Chromebook.</strong> The quiz runs in Locked mode, so it only opens on a school Chromebook and you can't open other tabs.</li>
       <li><strong>Bring paper notes.</strong> Printed or handwritten notes are allowed. Websites and digital notes are blocked during the quiz.</li>
       <li><strong>One sitting.</strong> If you leave Locked mode, your teacher gets notified. Raise your hand if something goes wrong.</li>
       <li>Your answers save in Google Forms when you click <strong>Submit</strong>. There is nothing to download or attach.</li>
     </ul>
+    <div class="full-exam">
+      <h3>Full exam · 64 questions <span class="tag">Max grade 75 · or extra credit</span></h3>
+      <p>There is also a longer exam in Google Classroom with all 64 questions. It uses the same rules: school Chromebook, Locked mode, paper notes.</p>
+      <ul>
+        <li><strong>Didn't finish any of Options A, B, or C?</strong> Take the full exam. The highest grade you can earn this way is a <strong>75</strong>.</li>
+        <li><strong>Already did your two options?</strong> You can take the full exam for <strong>extra credit</strong>.</li>
+      </ul>
+    </div>
     <details>
       <summary>Study before the test: what it covers</summary>
-      <p><strong>Part 1 · Class skills (50 questions):</strong> where to find things on the Q2 Hub, BeakHub, NetAcad, and CodeHS; Classroom Stream vs Classwork, private comments, turning in and unsubmitting; what evidence to turn in and how to name it; hotkeys like Windows + Shift + S and Windows + X; opening a CyberPatriot VM; Windows, Linux, and their commands; Packet Tracer networking basics; Windows users, apps, and scripts; and how to find answers on your own.</p>
-      <p><strong>Part 2 · Sub A · Secure the System (6):</strong> operating systems and browsers, app safety, browser extensions, user accounts and admin access, command-line basics, auditing accounts on an image.</p>
-      <p><strong>Part 2 · Sub B · How Your Data Travels (8):</strong> the internet and routers, IP addresses and domains, DNS, routing, packets and protocols, loading a web page, binary to decimal, traceroute hops.</p>
+      <p><strong>Part 1 · Class skills</strong> (21 questions on the Option D test, 50 on the full exam): where to find things on the Q2 Hub, BeakHub, NetAcad, and CodeHS; Classroom Stream vs Classwork, private comments, turning in and unsubmitting; what evidence to turn in and how to name it; hotkeys like Windows + Shift + S and Windows + X; opening a CyberPatriot VM; Windows, Linux, and their commands; Packet Tracer networking basics; Windows users, apps, and scripts; and how to find answers on your own.</p>
+      <p><strong>Part 2 · Sub A · Secure the System:</strong> operating systems and browsers, app safety, browser extensions, user accounts and admin access, command-line basics, auditing accounts on an image.</p>
+      <p><strong>Part 2 · Sub B · How Your Data Travels:</strong> the internet and routers, IP addresses and domains, DNS, routing, packets and protocols, loading a web page, binary to decimal, traceroute hops.</p>
     </details>
     <div class="actions">
       <a class="button primary" id="quiz-link" hidden>Open the test in Google Classroom</a>
@@ -358,7 +370,7 @@
     const q = document.querySelector("#quiz-link");
     q.href = settings.quizUrl; q.hidden = false;
     document.querySelector("#quiz-tag").textContent = "Open in Classroom";
-    document.querySelector("#quiz-status").innerHTML = "Open the test in Google Classroom on your school Chromebook: <strong>FINAL 📝 Option D: Class Skills + Sub A/B Test</strong>.";
+    document.querySelector("#quiz-status").textContent = "Open the 30-question test in Google Classroom on your school Chromebook.";
   }
 
   // Highlight today's exam day and dim past days (uses the student's local date).
@@ -401,7 +413,7 @@
     test: { title: "Option D · Sub A + B test", items: [
       "Brought paper notes and my school Chromebook",
       "Opened the test in Google Classroom (Locked mode)",
-      "Answered all 64 questions and clicked Submit"], link: ["#open-note", "Test details"] }
+      "Answered all 30 questions and clicked Submit"], link: ["#open-note", "Test details"] }
   };
   const store = {
     get(k) { try { return localStorage.getItem("bsq-final-2026-" + k); } catch { return null; } },
